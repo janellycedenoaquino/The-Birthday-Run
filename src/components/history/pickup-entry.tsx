@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
-import { FormAlert, formError } from "@/components/auth/form-alert";
-import { TextField, useDialogForm } from "@/components/rewards/pickup-dialog";
+import {
+  NoteFields,
+  StickyNote,
+  useDialogForm,
+} from "@/components/rewards/pickup-dialog";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { useSuccessToast } from "@/components/settings/use-success-toast";
-import { ConfirmCancel, ConfirmDialog, EditDialog } from "@/components/dialogs";
+import { ConfirmCancel, ConfirmDialog } from "@/components/dialogs";
 import { MoreMenu } from "@/components/more-menu";
 import { Button } from "@/components/ui/button";
 import type { ActionResult } from "@/lib/action-result";
@@ -36,26 +40,33 @@ export function PickupActions({
   deletePickup: Action;
 }) {
   const [confirming, setConfirming] = useState(false);
+  const [editing, setEditing] = useState(false);
   return (
     // Decision 0016: a ⋯ menu with "Edit note and place" and "Delete" (asks first).
     <MoreMenu label={`More for ${retailer} pickup`}>
-      <EditDialog
-        label={`Edit note and place for ${retailer}`}
-        title={retailer}
-        description="Edit the note and place."
-        text="Edit note and place"
-        variant="ghost"
-      >
-        {(close) => (
-          <EditForm
-            pickupId={pickupId}
-            note={note}
-            locationLabel={locationLabel}
-            updatePickup={updatePickup}
-            onDone={close}
-          />
-        )}
-      </EditDialog>
+      {/* Issue #129: the same sticky note as marking it picked up (decision 0023). */}
+      <Dialog open={editing} onOpenChange={setEditing}>
+        <DialogTrigger asChild>
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-label={`Edit note and place for ${retailer}`}
+          >
+            Edit note and place
+          </Button>
+        </DialogTrigger>
+        <StickyNote retailer={retailer} description="Edit the note and place.">
+          {editing ? (
+            <EditForm
+              pickupId={pickupId}
+              note={note}
+              locationLabel={locationLabel}
+              updatePickup={updatePickup}
+              onDone={() => setEditing(false)}
+            />
+          ) : null}
+        </StickyNote>
+      </Dialog>
       <Button asChild size="sm" variant="ghost">
         <Link
           href={`/history?confirm=${pickupId}`}
@@ -80,12 +91,11 @@ export function PickupActions({
           deletePickup={deletePickup}
           onDone={() => setConfirming(false)}
         >
-          <div className="flex justify-end gap-2">
-            <ConfirmCancel />
+          <ConfirmCancel>
             <Button type="submit" variant="destructive">
               Delete
             </Button>
-          </div>
+          </ConfirmCancel>
         </DeleteForm>
       </ConfirmDialog>
     </MoreMenu>
@@ -151,27 +161,15 @@ function EditForm({
   return (
     <form ref={form} action={action} className="grid gap-4" noValidate>
       <input type="hidden" name="pickupId" value={pickupId} />
-      <TextField
-        id={`${id}-note`}
-        name="note"
-        label="Note (optional)"
-        defaultValue={note ?? ""}
-        errors={errors?.note}
+      <NoteFields
+        id={id}
+        errors={errors}
+        state={state}
+        pending={pending}
+        submitLabel="Save"
+        note={note ?? ""}
+        where={locationLabel ?? ""}
       />
-      <TextField
-        id={`${id}-where`}
-        name="locationLabel"
-        label="Where (optional)"
-        hint={msg("M-113")}
-        defaultValue={locationLabel ?? ""}
-        errors={errors?.locationLabel}
-      />
-      <FormAlert id={formError(state)} />
-      <div>
-        <Button type="submit" size="lg" disabled={pending}>
-          {pending ? "Saving…" : "Save"}
-        </Button>
-      </div>
     </form>
   );
 }

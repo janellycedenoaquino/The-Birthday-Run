@@ -184,9 +184,15 @@ test("My Rewards: the list, filters, pages, and the other views (FR-12–FR-16, 
   await entry
     .getByRole("button", { name: `Edit note and place for ${name}` })
     .click();
+  // Issue #129: the same sticky note as marking it picked up, starting from the saved note.
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("heading", { name: `Got your ${name} treat!` }),
+  ).toBeVisible();
   await page
     .getByRole("dialog")
-    .getByLabel("Note (optional)")
+    .getByLabel("Anything else?")
     .fill("Two cupcakes");
   await page.getByRole("dialog").getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("Pickup saved.")).toBeVisible();

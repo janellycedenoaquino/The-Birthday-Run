@@ -482,9 +482,15 @@ function DeleteGroup({
           action={deleteGroup}
           onDone={() => setOpen(false)}
           hidden={{ groupId: group.id }}
-          submitLabel="Delete"
+          submit={(pending) => (
+            <ConfirmCancel>
+              <Button type="submit" variant="destructive" disabled={pending}>
+                {pending ? "Deleting…" : "Delete"}
+              </Button>
+            </ConfirmCancel>
+          )}
         >
-          {() => <ConfirmCancel />}
+          {() => null}
         </PlanForm>
       </ConfirmDialog>
     </>

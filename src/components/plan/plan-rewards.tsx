@@ -368,6 +368,7 @@ export function PlanForm<T>({
   submitLabel = msg("M-228"),
   hidden = {},
   wide = false,
+  submit,
   children,
 }: {
   action: Action<T>;
@@ -377,6 +378,8 @@ export function PlanForm<T>({
   hidden?: Record<string, string>;
   /** Decision 0028: a full-width button (the Add to group dialog). */
   wide?: boolean;
+  /** Its own buttons in place of the submit button (C-108's Cancel and Delete). */
+  submit?: (pending: boolean) => React.ReactNode;
   children: (errors: Record<string, string[]> | undefined) => React.ReactNode;
 }) {
   const [state, action, pending] = useActionState(
@@ -404,16 +407,22 @@ export function PlanForm<T>({
         </p>
       ) : null}
       <FormAlert id={formError(state)} />
-      <div>
-        <Button
-          type="submit"
-          size="lg"
-          disabled={pending}
-          className={wide ? "h-12 w-full text-base font-extrabold" : undefined}
-        >
-          {pending ? "Saving…" : submitLabel}
-        </Button>
-      </div>
+      {submit ? (
+        submit(pending)
+      ) : (
+        <div>
+          <Button
+            type="submit"
+            size="lg"
+            disabled={pending}
+            className={
+              wide ? "h-12 w-full text-base font-extrabold" : undefined
+            }
+          >
+            {pending ? "Saving…" : submitLabel}
+          </Button>
+        </div>
+      )}
     </form>
   );
 }
