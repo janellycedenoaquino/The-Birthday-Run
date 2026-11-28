@@ -24,17 +24,20 @@ export type Prize = {
 export const spawnInterval = (elapsed: number) =>
   0.9 - (Math.min(elapsed, ROUND_SECONDS) / ROUND_SECONDS) * 0.45;
 
-/** A new prize above the board. `rand` is Math.random in the game, fixed in tests. */
+/**
+ * A new prize above the board. `rand` is Math.random in the game, fixed in tests. `loaded` holds
+ * the indices of the logos whose images are ready, so a prize never falls as a blank box (#108).
+ */
 export function newPrize(
   rand: () => number,
   width: number,
   elapsed: number,
-  logoCount: number,
+  loaded: readonly number[],
 ): Prize {
-  const star = logoCount === 0 || rand() < STAR_CHANCE;
+  const star = loaded.length === 0 || rand() < STAR_CHANCE;
   const x = 30 + rand() * Math.max(0, width - 60);
   return {
-    logo: star ? null : Math.floor(rand() * logoCount),
+    logo: star ? null : loaded[Math.floor(rand() * loaded.length)],
     x,
     y: -30,
     vy: (45 + rand() * 30) * (1 + elapsed / ROUND_SECONDS) * (star ? 1.7 : 1),
