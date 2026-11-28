@@ -17,7 +17,7 @@ export const LOGO_ASPECTS: Readonly<Record<string, number>> = {
   "ben-and-jerrys.png": 3.469,
   "benihana.png": 3.694,
   "build-a-bear.png": 1,
-  "caribou-coffee.png": 1.103,
+  "caribou-coffee.svg": 0.99,
   "charlotte-tilbury.svg": 1,
   "cheesecake-factory.png": 6.169,
   "chick-fil-a.svg": 1.1,
