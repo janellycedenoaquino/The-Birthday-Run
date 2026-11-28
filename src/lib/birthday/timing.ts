@@ -366,6 +366,27 @@ export function pickupDateRange(
   return w.inWindow ? { min: w.current.start, max: w.today } : null;
 }
 
+/**
+ * The Add to group dialog's day chips (decision 0028): `from` and the days after it, up to `count`,
+ * that fall inside the plan range (`planRange`).
+ */
+export function pickupDayChoices(
+  from: LocalDate,
+  range: { min: string; max: string },
+  count = 3,
+): LocalDate[] {
+  const days: LocalDate[] = [];
+  for (let i = 0; i < count; i++) {
+    const d = addDays(from, i);
+    if (
+      compareDates(d, range.min as LocalDate) >= 0 &&
+      compareDates(d, range.max as LocalDate) <= 0
+    )
+      days.push(d);
+  }
+  return days;
+}
+
 /** FR-23: plans run from today to the window's end, or over the next window when outside one. */
 export function planRange(w: BirthdayWindow): {
   min: LocalDate;
@@ -395,12 +416,28 @@ const FORMATS = {
     month: "long",
     day: "numeric",
   }),
+  day: new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  }),
 };
 
 /**
- * "Jun 15" / "Monday, June 15". The date is built at UTC midnight and formatted in UTC, so it
- * shows the same day everywhere; `new Date("2026-06-15")` read in a US zone shows June 14.
+ * "Jun 15" / "Monday, June 15" / "Mon, Jun 15" (`day`, the Plan dialog's day chips). The date is
+ * built at UTC midnight and formatted in UTC, so it shows the same day everywhere; `new Date("2026-06-15")` read in a US zone shows June 14.
  */
-export function formatDate(date: LocalDate, style: "short" | "long"): string {
+export function formatDate(
+  date: LocalDate,
+  style: "short" | "long" | "day",
+): string {
   return FORMATS[style].format(new Date(toDayNumber(date) * MS_PER_DAY));
+}
+
+/** A pickup time "17:05" (24-hour, as stored) as "5:05 PM". */
+export function formatTime(time: string): string {
+  const [h = 0, m = 0] = time.split(":").map(Number);
+  const hour = h % 12 || 12;
+  return `${hour}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 }

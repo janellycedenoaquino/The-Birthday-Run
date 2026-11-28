@@ -201,7 +201,13 @@ export default async function PlanPage({ searchParams }: PageProps<"/plan">) {
           ) : (
             <PlanRewards
               rows={rows}
-              groups={groups.map((g) => ({ id: g.id, name: g.name }))}
+              groups={groups.map((g) => ({
+                id: g.id,
+                name: g.name,
+                pickupDate: g.pickup_date,
+                pickupTime: g.pickup_time.slice(0, 5),
+                stops: g.reward_group_items.length,
+              }))}
               defaultDate={start.date}
               defaultTime={start.time}
               range={{ min: range.min, max: range.max }}

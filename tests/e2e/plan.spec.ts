@@ -17,6 +17,8 @@ const { adminClient, createUser, PASSWORD, sql } =
 // Its own client IP, so sign-ins don't share one per-IP budget (support.ts ownIp).
 test.use(ownIp(21));
 
+// Decision 0028: the dialog's button says how many rewards, and the group for an existing one.
+const ADD_SUBMIT = /^Add \d+ rewards?( to .+)?$/;
 const ZONE = "America/New_York";
 const todayIn = monthDayIn;
 
@@ -64,8 +66,14 @@ test("Plan: groups, keyboard reorder, edits, the limit, and pickups (FR-22–FR-
   await expect(page.getByText("2 selected")).toBeVisible();
   await page.getByRole("button", { name: "Add to group" }).click();
   const dialog = page.getByRole("dialog");
+  // Decision 0028: the picked rewards in the header, day chips with one picked.
+  await expect(
+    dialog.getByRole("heading", { name: "Add 2 rewards to a group" }),
+  ).toBeVisible();
+  await expect(dialog.getByRole("listitem")).toHaveText([first, second]);
+  await expect(dialog.getByRole("radio").first()).toBeChecked();
   await dialog.getByLabel("Name").fill("Plan A");
-  await dialog.getByRole("button", { name: "Add to group" }).click();
+  await dialog.getByRole("button", { name: ADD_SUBMIT }).click();
   await expect(dialog).toHaveCount(0);
   const card = page
     .getByRole("listitem")
@@ -85,9 +93,13 @@ test("Plan: groups, keyboard reorder, edits, the limit, and pickups (FR-22–FR-
     .getByRole("dialog")
     .getByRole("tab", { name: "Existing group" })
     .click();
+  await expect(
+    page.getByRole("dialog").getByRole("radio", { name: /Plan A/ }),
+  ).toBeChecked();
+  await expect(page.getByRole("dialog").getByText(/· 2 stops$/)).toBeVisible();
   await page
     .getByRole("dialog")
-    .getByRole("button", { name: "Add to group" })
+    .getByRole("button", { name: ADD_SUBMIT })
     .click();
   await expect(card.getByText(third)).toBeVisible();
 
@@ -138,7 +150,7 @@ test("Plan: groups, keyboard reorder, edits, the limit, and pickups (FR-22–FR-
     await page.getByRole("dialog").getByLabel("Name").fill(name);
     await page
       .getByRole("dialog")
-      .getByRole("button", { name: "Add to group" })
+      .getByRole("button", { name: ADD_SUBMIT })
       .click();
     await expect(page.getByRole("heading", { name, level: 3 })).toBeVisible();
   }
@@ -147,7 +159,7 @@ test("Plan: groups, keyboard reorder, edits, the limit, and pickups (FR-22–FR-
   await page.getByRole("dialog").getByLabel("Name").fill("Plan D");
   await page
     .getByRole("dialog")
-    .getByRole("button", { name: "Add to group" })
+    .getByRole("button", { name: ADD_SUBMIT })
     .click();
   await expect(
     page
