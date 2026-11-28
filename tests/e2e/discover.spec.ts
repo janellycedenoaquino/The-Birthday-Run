@@ -94,3 +94,31 @@ test("signed out: every non-retired retailer, the sign-up prompt, and a 404 for 
 });
 
 // The signed-in Discover steps run in tests/e2e/onboarding.spec.ts with its user (one sign-in).
+
+test.describe("on a phone (decision 0027)", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test("cards show the logo and name only, and the tap hint shows once until the first tap", async ({
+    page,
+  }) => {
+    const violations = await watchCsp(page);
+    await page.goto("/discover");
+    const card = page.getByRole("listitem").filter({ hasText: "Wingstop" });
+    await expect(card.getByRole("heading", { name: "Wingstop" })).toBeVisible();
+    // The reward stays in the page (search engines, screen readers) but takes no space on phones.
+    const reward = card.getByText("Free birthday gift");
+    await expect(reward).toBeAttached();
+    expect((await reward.boundingBox())?.width ?? 0).toBeLessThanOrEqual(1);
+
+    const hint = page.getByText("Tap any logo for more");
+    await expect(hint).toBeVisible();
+    await page.touchscreen.tap(195, 40);
+    await expect(hint).toHaveCount(0);
+
+    // Seen once per browser: not shown again.
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Wingstop" })).toBeVisible();
+    await expect(hint).toHaveCount(0);
+    expect(violations).toEqual([]);
+  });
+});

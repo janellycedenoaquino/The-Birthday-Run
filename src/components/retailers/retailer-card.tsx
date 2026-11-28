@@ -20,9 +20,10 @@ export type CardRetailer = {
   requires_purchase?: boolean;
 };
 
-// C-102 Retailer card (SPEC §3.3; look: decision 0016). A logo card: hovering or focusing it shows
-// the brand, the reward and "Needs a purchase" when true; phones have no hover, so touch screens
-// and narrow screens always show them under the logo. No timing line and no category tag. The
+// C-102 Retailer card (SPEC §3.3; look: decisions 0016, 0027). A logo card: hovering or focusing it
+// shows the brand, the reward and "Needs a purchase" when true. Phones have no hover, so touch and
+// narrow screens show the logo and the name only (TapHint says once to tap for more); the reward
+// stays in the page, visually hidden (sr-only), so search engines and screen readers still read it. No timing line and no category tag. The
 // whole card links to S-104. Signed in, a "+" toggle sits in the corner (outside the link) and a
 // pink "Added" ribbon marks the brands the user is in.
 export function RetailerCard({
@@ -41,15 +42,15 @@ export function RetailerCard({
         <span className="flex h-full items-center justify-center p-3.5 max-sm:h-[86px] [@media(hover:none)]:h-[86px]">
           <RetailerLogo name={r.name} logoFile={r.logo_file} size={64} wide />
         </span>
-        <span className="absolute inset-0 flex flex-col justify-center rounded-[18px] bg-background/95 p-4 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 max-sm:static max-sm:bg-transparent max-sm:px-3.5 max-sm:pt-0 max-sm:pb-3.5 max-sm:opacity-100 [@media(hover:none)]:static [@media(hover:none)]:bg-transparent [@media(hover:none)]:px-3.5 [@media(hover:none)]:pt-0 [@media(hover:none)]:pb-3.5 [@media(hover:none)]:opacity-100">
-          <h3 className="text-[13px] font-bold text-muted-foreground">
+        <span className="absolute inset-0 flex flex-col justify-center rounded-[18px] bg-background/95 p-4 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 max-sm:static max-sm:items-center max-sm:bg-transparent max-sm:px-3.5 max-sm:pt-0 max-sm:pb-3.5 max-sm:opacity-100 [@media(hover:none)]:static [@media(hover:none)]:items-center [@media(hover:none)]:bg-transparent [@media(hover:none)]:px-3.5 [@media(hover:none)]:pt-0 [@media(hover:none)]:pb-3.5 [@media(hover:none)]:opacity-100">
+          <h3 className="text-[13px] font-bold text-muted-foreground max-sm:text-center max-sm:text-sm max-sm:font-extrabold max-sm:text-foreground [@media(hover:none)]:text-center [@media(hover:none)]:text-sm [@media(hover:none)]:font-extrabold [@media(hover:none)]:text-foreground">
             {r.name}
           </h3>
-          <span className="mt-0.5 text-[17px] leading-tight font-extrabold tracking-[-0.015em] max-sm:text-[15px]">
+          <span className="mt-0.5 text-[17px] leading-tight font-extrabold tracking-[-0.015em] max-sm:sr-only [@media(hover:none)]:sr-only">
             {r.reward_description}
           </span>
           {r.requires_purchase ? (
-            <span className="mt-1 text-xs text-muted-foreground">
+            <span className="mt-1 text-xs text-muted-foreground max-sm:sr-only [@media(hover:none)]:sr-only">
               {msg("M-296")}
             </span>
           ) : null}

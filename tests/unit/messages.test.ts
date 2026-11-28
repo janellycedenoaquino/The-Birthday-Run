@@ -43,6 +43,7 @@ describe("message catalogue", () => {
       "M-295d",
       "M-295e",
       "M-296",
+      "M-323",
       "M-279",
       "M-279a",
       "M-279c",

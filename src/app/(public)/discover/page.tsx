@@ -6,6 +6,7 @@ import {
   RetailerCard,
   type CardRetailer,
 } from "@/components/retailers/retailer-card";
+import { TapHint } from "@/components/retailers/tap-hint";
 import { UpgradePrompt } from "@/components/billing/upgrade-prompt";
 import { Button } from "@/components/ui/button";
 import {
@@ -77,6 +78,7 @@ export default async function DiscoverPage({
         lead={msg("M-294c")}
         count={msg("M-294d").replace("{count}", String(rows.length))}
       >
+        <TapHint />
         <ul className={GRID}>
           {(rows as Row[]).map((r) => (
             <RetailerCard key={r.id} retailer={r} />
@@ -328,24 +330,27 @@ export default async function DiscoverPage({
           ) : null}
         </div>
       ) : (
-        <ul className={GRID}>
-          {shown.map((r) => {
-            const card = (
-              <RetailerCard
-                key={r.id}
-                retailer={r}
-                toggle={{ enrolled: enrolledIds.has(r.id), enroll, unenroll }}
-              />
-            );
-            return premium ? (
-              <StateScoped key={r.id} row={r}>
-                {card}
-              </StateScoped>
-            ) : (
-              card
-            );
-          })}
-        </ul>
+        <>
+          <TapHint />
+          <ul className={GRID}>
+            {shown.map((r) => {
+              const card = (
+                <RetailerCard
+                  key={r.id}
+                  retailer={r}
+                  toggle={{ enrolled: enrolledIds.has(r.id), enroll, unenroll }}
+                />
+              );
+              return premium ? (
+                <StateScoped key={r.id} row={r}>
+                  {card}
+                </StateScoped>
+              ) : (
+                card
+              );
+            })}
+          </ul>
+        </>
       )}
     </Shell>
   );
