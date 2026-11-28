@@ -50,7 +50,7 @@ vercel.json                        # adds the reminders cron (D14)
 
 **Import boundaries (additions):** the admin client may also be imported by `api/stripe/webhook/route.ts`, `server/billing/sync.ts`, `server/reminders/run.ts`, `api/reminders/unsubscribe/route.ts` and `server/reports/summary.ts` (per-file ESLint override, rule 6). `maplibre-gl` and `@dnd-kit/*` are imported only from `"use client"` files under `components/map/` and `components/plan/`. `scripts/*` never import `@/server/*`.
 
-**npm scripts (additions):** `import:retailers`, `import:stores`, `import:zips`, `grant-premium <email>`, `revoke-premium <email>`, `check:stale-retailers`; `predev` and `prebuild` run `copy-maplibre-worker.mjs`. Scripts read `SUPABASE_DB_URL` (Template BUILD §0.6) and default to the local DB; production needs an explicit `--target=production`.
+**npm scripts (additions):** `import:retailers`, `import:stores`, `import:zips`, `grant-premium <email>`, `revoke-premium <email>`, `check:stale-retailers`, `logos:aspects` (after adding or changing a logo: trim its white or transparent edges first, then this writes `src/lib/retailers/logo-aspects.ts`, which sizes every logo to the same area, issue #107; a unit test fails when it is out of date); `predev` and `prebuild` run `copy-maplibre-worker.mjs`. Scripts read `SUPABASE_DB_URL` (Template BUILD §0.6) and default to the local DB; production needs an explicit `--target=production`.
 
 ### 0.2 Operation shape (additions)
 Result type, action order, `runAction` and route-handler rules: Template BUILD §0.2, unchanged. Signed-in app actions add one step: Zod → guard → **entitlement (premium operations)** → rate limit → Supabase call → result.

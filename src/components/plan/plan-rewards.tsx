@@ -106,7 +106,11 @@ export function PlanRewards({
                 checked={selected.has(r.id)}
                 onChange={(e) => toggle(r.id, e.target.checked)}
               />
-              <RetailerLogo name={r.name} logoFile={r.logo_file} size={36} />
+              <RetailerLogo
+                name={r.name}
+                logoFile={r.logo_file}
+                tile={{ width: 64, height: 36 }}
+              />
               <span className="grid min-w-0 gap-1">
                 <span className="font-medium">{r.name}</span>
                 {r.pickedUp ? (
