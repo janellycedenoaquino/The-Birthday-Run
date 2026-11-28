@@ -28,6 +28,7 @@
     "check:bundle": "node scripts/check-bundle-secrets.ts",
     "check:supabase-env": "node --env-file-if-exists=supabase/.env --env-file-if-exists=supabase/.env.local --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/check-supabase-env.ts",
     "import:retailers": "node scripts/import-retailers.ts",
+    "logos:aspects": "node scripts/logo-aspects.ts",
     "check:duplicates": "jscpd . --baseline-from-ref origin/main --fail-on-new-clones",
     "grant-premium": "node scripts/grant-premium.ts",
     "import:stores": "node scripts/import-stores.ts",

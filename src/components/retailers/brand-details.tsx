@@ -264,7 +264,7 @@ export function BrandDetails({
                     <RetailerLogo
                       name={m.name}
                       logoFile={m.logo_file}
-                      size={44}
+                      tile={{ width: 130, height: 48 }}
                     />
                   </span>
                   <b className="text-[13px] text-muted-foreground">{m.name}</b>

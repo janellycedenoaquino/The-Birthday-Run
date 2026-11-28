@@ -1,7 +1,7 @@
 // The share card's logo wall (src/app/opengraph-image.tsx): the owner's most popular brands that
 // are live in data/retailers.csv, chosen 2026-11-26. The first seven fill the left column, the rest the right. A unit test checks each is live and its file
-// exists. Ulta Beauty and The Cheesecake Factory are left out: their files have a baked-in
-// checkerboard.
+// exists. Ulta Beauty and The Cheesecake Factory were left out for a baked-in checkerboard; their
+// files are fixed now (issue #107), so either can join if the owner wants.
 export const SHARE_BRANDS = [
   // Left column, top: mostly above the frame (owner, 2026-11-26: show there are lots of brands).
   { id: "cold-stone-creamery", logoFile: "cold-stone-creamery.png" },
@@ -16,7 +16,7 @@ export const SHARE_BRANDS = [
   { id: "krispy-kreme", logoFile: "krispy-kreme.png" },
   { id: "panera-bread", logoFile: "panera-bread.png" },
   { id: "bath-and-body-works", logoFile: "bath-and-body-works.png" },
-  { id: "olive-garden", logoFile: "olive-garden.svg" },
+  { id: "olive-garden", logoFile: "olive-garden.png" },
   { id: "panda-express", logoFile: "panda-express.png" },
   { id: "cvs", logoFile: "cvs.svg" },
   // Right column, bottom: mostly below the frame.

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { logoBox } from "@/lib/retailers/logo-size";
 import type { ShowcaseRetailer } from "@/lib/retailers/showcase";
 
 // The tilted wall of retailer cards behind sign in and sign up (decision 0016): 7 rows rotated
@@ -45,12 +46,12 @@ export function CardWall({ retailers }: { retailers: WallRetailer[] }) {
                 <Image
                   src={`/retailers/${r.logoFile}`}
                   alt=""
-                  width={126}
-                  height={48}
+                  {...logoBox(r.logoFile, 126, 48)}
                   // Eager, as in the landing tunnel: cards slide into view all the time, and
                   // lazy loading left each one blank until its logo arrived.
                   loading="eager"
-                  className="max-h-12 w-auto object-contain"
+                  className="object-contain"
+                  style={logoBox(r.logoFile, 126, 48)}
                 />
                 <span className="max-w-full truncate text-[11px] font-bold text-[#4c557d]">
                   {r.reward}

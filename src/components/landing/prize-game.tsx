@@ -3,6 +3,7 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { msg } from "@/lib/messages";
+import { fitByArea } from "@/lib/retailers/logo-size";
 import { useMotion } from "@/components/motion/motion";
 import {
   advance,
@@ -213,9 +214,13 @@ function GameBoard({ logos }: { logos: GameLogo[] }) {
           ctx.textBaseline = "middle";
           ctx.fillText("★", 0, 1);
         } else if (img?.complete && img.naturalWidth) {
-          const k = Math.min(34 / img.naturalWidth, 22 / img.naturalHeight);
-          const iw = img.naturalWidth * k;
-          const ih = img.naturalHeight * k;
+          // Same area for every logo (issue #107), so wordmarks aren't smaller than marks.
+          const { width: iw, height: ih } = fitByArea(
+            img.naturalWidth / img.naturalHeight,
+            34,
+            22,
+            0.5,
+          );
           ctx.drawImage(img, -iw / 2, -ih / 2, iw, ih);
         }
         ctx.restore();

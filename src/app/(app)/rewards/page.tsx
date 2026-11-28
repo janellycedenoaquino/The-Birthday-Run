@@ -451,7 +451,7 @@ function Later({ items }: { items: LaterItem[] }) {
             <RetailerLogo
               name={item.name}
               logoFile={item.logo_file}
-              size={44}
+              tile={{ width: 80, height: 44 }}
             />
             <div className="min-w-0 flex-1">
               <p className="font-extrabold">{item.name}</p>
@@ -639,7 +639,11 @@ function RewardRow({
 }) {
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[20px] bg-white/80 px-4 py-3.5 shadow-[0_0_0_1.5px_var(--border)] dark:bg-white/5">
-      <RetailerLogo name={item.name} logoFile={item.logo_file} size={48} />
+      <RetailerLogo
+        name={item.name}
+        logoFile={item.logo_file}
+        tile={{ width: 88, height: 48 }}
+      />
       <div className="min-w-0 flex-1 basis-56">
         <h3 className="font-extrabold">
           <Link

@@ -24,7 +24,7 @@ describe("logoSize", () => {
   });
 
   it("reads an SVG's viewBox, not its width and height attributes", () => {
-    // olive-garden.svg's case: width/height say 3:2, the drawing is 88.6 × 75.
+    // The old olive-garden.svg's case: width/height said 3:2, the drawing was 88.6 × 75.
     const s = `<svg width="1200" height="800" viewBox="-10.2 -12.5 88.6 75">`;
     expect(logoSize("a.svg", svg(s))).toEqual([88.6, 75]);
     expect(logoSize("b.svg", svg(`<svg viewBox='0,0,140,27'>`))).toEqual([
