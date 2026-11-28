@@ -15,6 +15,7 @@ const fixed = (...values: number[]) => {
   let i = 0;
   return () => values[i++ % values.length];
 };
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 describe("Catch the prizes rules", () => {
   it("spawns every 0.9 s at the start and 0.45 s at the end, never faster", () => {
@@ -24,31 +25,42 @@ describe("Catch the prizes rules", () => {
   });
 
   it("a roll under 10% makes a star; otherwise a logo from the list", () => {
-    const star = newPrize(fixed(0.05, 0.5), 400, 0, 10);
+    const star = newPrize(fixed(0.05, 0.5), 400, 0, range(10));
     expect(star.logo).toBeNull();
-    const logo = newPrize(fixed(0.5, 0.5, 0.35), 400, 0, 10);
+    const logo = newPrize(fixed(0.5, 0.5, 0.35), 400, 0, range(10));
     expect(logo.logo).toBe(3);
   });
 
-  it("with no logos every prize is a star", () => {
-    expect(newPrize(fixed(0.9), 400, 0, 0).logo).toBeNull();
+  it("with no loaded logos every prize is a star", () => {
+    expect(newPrize(fixed(0.9), 400, 0, []).logo).toBeNull();
+  });
+
+  it("only picks a logo whose image has loaded (issue #108)", () => {
+    // Logos 0–4 exist, but only 1 and 4 have loaded: a roll of 0.75 picks the second loaded one.
+    expect(newPrize(fixed(0.5, 0.5, 0.75), 400, 0, [1, 4]).logo).toBe(4);
+    expect(newPrize(fixed(0.5, 0.5, 0), 400, 0, [1, 4]).logo).toBe(1);
   });
 
   it("stays inside the board's 30 px margins", () => {
-    expect(newPrize(fixed(0.5, 0), 400, 0, 5).x).toBe(30);
-    expect(newPrize(fixed(0.5, 0.999999), 400, 0, 5).x).toBeCloseTo(370);
+    expect(newPrize(fixed(0.5, 0), 400, 0, range(5)).x).toBe(30);
+    expect(newPrize(fixed(0.5, 0.999999), 400, 0, range(5)).x).toBeCloseTo(370);
   });
 
   it("falls faster later in the round, and stars 1.7× faster", () => {
-    const early = newPrize(fixed(0.5, 0.5, 0.5, 0), 400, 0, 5);
-    const late = newPrize(fixed(0.5, 0.5, 0.5, 0), 400, ROUND_SECONDS, 5);
+    const early = newPrize(fixed(0.5, 0.5, 0.5, 0), 400, 0, range(5));
+    const late = newPrize(
+      fixed(0.5, 0.5, 0.5, 0),
+      400,
+      ROUND_SECONDS,
+      range(5),
+    );
     expect(late.vy).toBeCloseTo(early.vy * 2);
-    const star = newPrize(fixed(0.05, 0.5, 0), 400, 0, 5);
+    const star = newPrize(fixed(0.05, 0.5, 0), 400, 0, range(5));
     expect(star.vy).toBeCloseTo(45 * 1.7);
   });
 
   it("is caught only at the runner's body height and within reach", () => {
-    const p = newPrize(fixed(0.5, 0.5, 0.5, 0), 400, 0, 5);
+    const p = newPrize(fixed(0.5, 0.5, 0.5, 0), 400, 0, range(5));
     const ground = 184;
     const scale = 0.62;
     p.cx = 200;
@@ -62,7 +74,7 @@ describe("Catch the prizes rules", () => {
   });
 
   it("moves down by vy × dt and scores 15 a logo, 50 a star", () => {
-    const p = newPrize(fixed(0.5, 0.5, 0.5, 0), 400, 0, 5);
+    const p = newPrize(fixed(0.5, 0.5, 0.5, 0), 400, 0, range(5));
     const y = p.y;
     advance(p, 0.5);
     expect(p.y).toBeCloseTo(y + p.vy * 0.5);
