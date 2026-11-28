@@ -92,10 +92,16 @@ export function ConfirmDialog({
   );
 }
 
-export function ConfirmCancel() {
+/**
+ * C-108's buttons: "Cancel" (focused first) and the confirm button passed as `children`, side by
+ * side in the dialog's footer (stacked on phones). Both must sit in the footer: a button after it
+ * lands on the footer's band and overlaps Cancel (issue #129).
+ */
+export function ConfirmCancel({ children }: { children: React.ReactNode }) {
   return (
     <AlertDialogFooter>
       <AlertDialogCancel autoFocus>Cancel</AlertDialogCancel>
+      {children}
     </AlertDialogFooter>
   );
 }

@@ -56,21 +56,10 @@ export function PickupDialog({
           {msg("M-115")}
         </Button>
       </DialogTrigger>
-      {/* Decision 0023: a pastel blue sticky note, slightly tilted (straight on phones), with a pin
-          and a folded corner; navy on the blue paper in both themes. */}
-      <DialogContent className={NOTE}>
-        <span
-          aria-hidden="true"
-          className="absolute top-2 left-1/2 size-[18px] -translate-x-1/2 rounded-full bg-[var(--bubblegum)] shadow-[inset_0_0_0_2px_var(--navy),0_3px_4px_rgb(0_0_0/25%)]"
-        />
-        <DialogHeader>
-          <DialogTitle className="font-hand text-[28px] leading-tight font-bold">
-            {msg("M-112").replace("{retailer}", retailer)}
-          </DialogTitle>
-          <DialogDescription className="sr-only">
-            Date, note and place for this pickup.
-          </DialogDescription>
-        </DialogHeader>
+      <StickyNote
+        retailer={retailer}
+        description="Date, note and place for this pickup."
+      >
         {open ? (
           <PickupForm
             retailerId={retailerId}
@@ -81,8 +70,39 @@ export function PickupDialog({
             onDone={() => setOpen(false)}
           />
         ) : null}
-      </DialogContent>
+      </StickyNote>
     </Dialog>
+  );
+}
+
+/**
+ * Decision 0023: a pastel blue sticky note, slightly tilted (straight on phones), with a pin and a
+ * folded corner; navy on the blue paper in both themes. The pickup dialog and History's "Edit note
+ * and place" (issue #129) both use it.
+ */
+export function StickyNote({
+  retailer,
+  description,
+  children,
+}: {
+  retailer: string;
+  description: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <DialogContent className={NOTE}>
+      <span
+        aria-hidden="true"
+        className="absolute top-2 left-1/2 size-[18px] -translate-x-1/2 rounded-full bg-[var(--bubblegum)] shadow-[inset_0_0_0_2px_var(--navy),0_3px_4px_rgb(0_0_0/25%)]"
+      />
+      <DialogHeader>
+        <DialogTitle className="font-hand text-[28px] leading-tight font-bold">
+          {msg("M-112").replace("{retailer}", retailer)}
+        </DialogTitle>
+        <DialogDescription className="sr-only">{description}</DialogDescription>
+      </DialogHeader>
+      {children}
+    </DialogContent>
   );
 }
 
@@ -128,22 +148,57 @@ function PickupForm({
           className={`h-11 ${PAPER_INPUT}`}
         />
       </Field>
-      <NoteWithTaps id={`${id}-note`} errors={errors?.note} />
+      <NoteFields
+        id={id}
+        errors={errors}
+        state={state}
+        pending={pending}
+        submitLabel={msg("M-115")}
+      />
+    </form>
+  );
+}
+
+/**
+ * The note's fields after the date: "How did it go?" taps and "Anything else?", "Where?", the form
+ * alert and the submit. Shared by the pickup dialog and History's edit (issue #129).
+ */
+export function NoteFields<T>({
+  id,
+  errors,
+  state,
+  pending,
+  submitLabel,
+  note = "",
+  where = "",
+}: {
+  id: string;
+  errors?: Record<string, string[]>;
+  state: ActionResult<T> | null;
+  pending: boolean;
+  submitLabel: string;
+  note?: string;
+  where?: string;
+}) {
+  return (
+    <>
+      <NoteWithTaps id={`${id}-note`} initial={note} errors={errors?.note} />
       <TextField
         id={`${id}-where`}
         name="locationLabel"
         label={msg("M-314")}
         hint={msg("M-113")}
+        defaultValue={where}
         errors={errors?.locationLabel}
-        inputClassName={`font-hand text-[22px] md:text-[22px] ${PAPER_INPUT}`}
+        inputClassName={HAND_INPUT}
       />
       <FormAlert id={formError(state)} />
       <div>
         <Button type="submit" size="lg" disabled={pending}>
-          {pending ? "Saving…" : msg("M-115")}
+          {pending ? "Saving…" : submitLabel}
         </Button>
       </div>
-    </form>
+    </>
   );
 }
 
@@ -153,11 +208,22 @@ const NOTE =
   "rounded-none bg-[#d6ebff] p-6 pt-8 text-[var(--navy)] shadow-[0_18px_30px_rgb(0_0_0/22%)] ring-0 [color-scheme:light] [clip-path:polygon(0_0,100%_0,100%_calc(100%-30px),calc(100%-30px)_100%,0_100%)] after:absolute after:right-0 after:bottom-0 after:size-[30px] after:bg-[linear-gradient(135deg,#a9cdf2_50%,transparent_50%)] sm:rotate-[-1.5deg] [&_[data-slot=button][data-variant=ghost]]:text-[var(--navy)] [&_.text-muted-foreground]:text-[#4a527a]";
 const PAPER_INPUT =
   "border-0 bg-white/75 text-[var(--navy)] dark:bg-white/75 placeholder:text-[#5b6285]";
+/** The "where" field on the note: handwriting on the paper. */
+const HAND_INPUT = `font-hand text-[22px] md:text-[22px] ${PAPER_INPUT}`;
 
 /** "How did it go?" plus "Anything else?": the taps go into the note itself (FR-17's one field
  *  and its 500-character limit), so they're saved and shown in History like anything typed. */
-function NoteWithTaps({ id, errors }: { id: string; errors?: string[] }) {
-  const [value, setValue] = useState("");
+function NoteWithTaps({
+  id,
+  errors,
+  initial = "",
+}: {
+  id: string;
+  errors?: string[];
+  /** History's edit starts from the saved note; its taps show as picked. */
+  initial?: string;
+}) {
+  const [value, setValue] = useState(initial);
   const picked = tapsIn(value);
   const left = PICKUP_TEXT_MAX - [...value].length;
   return (
