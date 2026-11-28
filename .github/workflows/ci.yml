@@ -99,8 +99,17 @@ jobs:
       # The Supabase CLI is the npm devDependency, so its version comes from package-lock.json.
       - run: npm ci
       - run: npm run check:supabase-env
+      # Retried once: GitHub's runner sometimes can't start a container ("failed to bind host port
+      # ... address already in use", PRs #119 and #130) before any test runs.
       - name: Start local Supabase
-        run: npx supabase start -x studio,imgproxy,realtime,storage-api,edge-runtime,logflare,vector,supavisor,postgres-meta
+        run: |
+          skip=studio,imgproxy,realtime,storage-api,edge-runtime,logflare,vector,supavisor,postgres-meta
+          if ! npx supabase start -x "$skip"; then
+            echo "::warning::supabase start failed; stopping and retrying once"
+            npx supabase stop --no-backup || true
+            sleep 15
+            npx supabase start -x "$skip"
+          fi
       # Masked in case an app configures its own local keys (the CLI defaults are public anyway).
       # The run stops here if the status command fails or a CLI update renames the keys.
       - name: Export the local keys
