@@ -1,7 +1,7 @@
 "use client";
 
 import { MapPin } from "lucide-react";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { FormAlert, formError } from "@/components/auth/form-alert";
 import { DaysLeftBadge } from "@/components/rewards/days-left-badge";
 import { RetailerLogo } from "@/components/retailers/retailer-logo";
@@ -512,6 +512,46 @@ function NewGroupFields({
 }) {
   const days = pickupDayChoices(defaultDate as LocalDate, range);
   const [day, setDay] = useState<string>(days[0] ?? "other");
+  const [otherDate, setOtherDate] = useState("");
+  const dateRef = useRef<HTMLInputElement>(null);
+  const [canPick] = useState(
+    () =>
+      typeof HTMLInputElement !== "undefined" &&
+      "showPicker" in HTMLInputElement.prototype,
+  );
+  const openPicker = () => {
+    setDay("other");
+    try {
+      dateRef.current?.showPicker();
+    } catch {
+      // No picker here (or it refused): the field is visible instead (`canPick` false).
+    }
+  };
+  // The calendar's own field. Where the browser can open it from the chip (showPicker), it sits
+  // visually hidden beside the "Other date" chip (not in its label, so the chip's name stays the
+  // day), and the calendar opens at the chip; elsewhere
+  // it shows as a normal date field below the chips.
+  const dateField = (
+    <Input
+      ref={dateRef}
+      name={day === "other" ? "pickupDate" : undefined}
+      type="date"
+      aria-label="Pickup date"
+      value={otherDate}
+      onChange={(e) => {
+        setOtherDate(e.target.value);
+        setDay("other");
+      }}
+      min={range.min}
+      max={range.max}
+      className={
+        canPick
+          ? "sr-only bottom-0 left-0"
+          : `h-12 max-w-[220px] rounded-[14px] bg-white font-extrabold ${day === "other" ? "" : "hidden"}`
+      }
+      aria-invalid={errors?.pickupDate ? true : undefined}
+    />
+  );
   const chip =
     "flex h-10 cursor-pointer items-center rounded-full bg-white px-4 text-sm font-extrabold shadow-[0_0_0_1.5px_var(--border)] has-checked:bg-[var(--spring)] has-checked:shadow-[0_0_0_1.5px_var(--navy)] has-focus-visible:ring-3 has-focus-visible:ring-ring/50";
   const label =
@@ -551,31 +591,29 @@ function NewGroupFields({
               {formatDate(d as LocalDate, "day")}
             </label>
           ))}
-          <label className={chip}>
-            <input
-              type="radio"
-              name="day"
-              form={UI_ONLY}
-              value="other"
-              checked={day === "other"}
-              onChange={() => setDay("other")}
-              className="sr-only"
-            />
-            {msg("M-326")}
-          </label>
+          <span className="relative">
+            <label className={chip}>
+              <input
+                type="radio"
+                name="day"
+                form={UI_ONLY}
+                value="other"
+                checked={day === "other"}
+                onChange={() => setDay("other")}
+                // Decision 0028: "Other date" opens the calendar at once (a click, Space or the arrow
+                // keys all fire click on a radio, so the picker opens with the user's gesture).
+                onClick={openPicker}
+                className="sr-only"
+              />
+              {day === "other" && otherDate
+                ? formatDate(otherDate as LocalDate, "day")
+                : msg("M-326")}
+            </label>
+            {canPick ? dateField : null}
+          </span>
         </div>
-        {day === "other" ? (
-          <Input
-            name="pickupDate"
-            type="date"
-            aria-label="Pickup date"
-            defaultValue={defaultDate}
-            min={range.min}
-            max={range.max}
-            className="h-12 max-w-[220px] rounded-[14px] bg-white font-extrabold"
-            aria-invalid={errors?.pickupDate ? true : undefined}
-          />
-        ) : (
+        {canPick ? null : dateField}
+        {day === "other" ? null : (
           <input type="hidden" name="pickupDate" value={day} />
         )}
         {error(errors?.pickupDate)}

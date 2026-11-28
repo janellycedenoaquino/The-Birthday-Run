@@ -72,6 +72,23 @@ test("Plan: groups, keyboard reorder, edits, the limit, and pickups (FR-22–FR-
   ).toBeVisible();
   await expect(dialog.getByRole("listitem")).toHaveText([first, second]);
   await expect(dialog.getByRole("radio").first()).toBeChecked();
+  // "Other date" opens the calendar straight away (no extra field to click); the chip then
+  // shows the chosen day. Back to the first chip for this group.
+  await dialog.getByText("Other date", { exact: true }).click();
+  await expect(dialog.getByRole("radio", { name: "Other date" })).toBeChecked();
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }).format(
+    new Date(),
+  );
+  await dialog.getByLabel("Pickup date").fill(today);
+  await expect(
+    dialog.getByRole("radio", { checked: true }),
+  ).toHaveAccessibleName(/^\w{3}, \w{3} \d+$/);
+  await dialog
+    .locator("label")
+    .filter({ has: page.getByRole("radio") })
+    .first()
+    .click();
+  await expect(dialog.getByRole("radio").first()).toBeChecked();
   await dialog.getByLabel("Name").fill("Plan A");
   await dialog.getByRole("button", { name: ADD_SUBMIT }).click();
   await expect(dialog).toHaveCount(0);

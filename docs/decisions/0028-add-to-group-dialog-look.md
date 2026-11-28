@@ -13,7 +13,8 @@ being grouped.
   (M-325), and the picked rewards as logo chips.
 - **New group:** name (placeholder "e.g. Saturday mall run"); **Day** chips for the default pickup
   day and the next two that fall inside the plan range, plus "Other date" (M-326), which opens the
-  date picker limited to the range; **one time field**, bold. The button says what it does: "Add
+  calendar at once (owner, 2026-11-28: no second field to click), limited to the range, and then
+  shows the chosen day; browsers without `showPicker` get a plain date field instead; **one time field**, bold. The button says what it does: "Add
   {count} rewards" (M-328).
 - **Existing group:** "Where should they go?" (M-327) with each group as a card: date, time and
   number of stops (M-330), a line map-pin icon on a rotating pastel (no emoji, SPEC §3.6). The
