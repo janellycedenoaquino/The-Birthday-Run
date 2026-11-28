@@ -44,7 +44,7 @@ Contrast (WCAG 2.x formula): navy on cream 13.3:1, on the pink glow 10.4:1, on s
 Why these colours: research on colour and emotion finds that brightness and saturation change the mood more than the hue does (Valdez & Mehrabian 1994; Wilms & Oberfeld 2018), so pastels set a soft base and two stronger colours (bubblegum, sky blue) carry the accents. A button converts by standing out from the page, not by a particular hue, so the button colour is used for nothing else.
 
 **Discover (S-103):**
-- **Cards:** logo-only cards in a grid. Hovering or focusing a card shows the brand and the reward (and "Needs a purchase" when true). Phones have no hover, so touch screens always show them under the logo. No timing line and no category tags on the cards: the brand and the gift are what catch the eye.
+- **Cards:** logo-only cards in a grid. Hovering or focusing a card shows the brand and the reward (and "Needs a purchase" when true). Phones have no hover, so touch screens always showed them under the logo (changed by decision 0027: logo and name only, with a one-time "tap" hint). No timing line and no category tags on the cards: the brand and the gift are what catch the eye.
 - **Page:** big centred headline with the tilted block, the brand count, no category filter when signed out (the signed-in filters stay as SPEC S-103 says), glow background only. Missing logos show initials (FR-2).
 - **Getting there:** the landing card has "Get started" (sign up) and "Browse rewards" (Discover); "Sign in" sits top right on every public page. "Get started" and "Sign in" open the same card on its two tabs.
 

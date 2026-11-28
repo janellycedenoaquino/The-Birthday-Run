@@ -327,6 +327,8 @@ export const M = {
   "M-295d": "Add your birthday to start your countdowns.",
   "M-295e": "Add my birthday",
   "M-296": "Needs a purchase",
+  // C-102 on phones (decision 0027): shown once, gone on the first tap or after 10 s.
+  "M-323": "Tap any logo for more",
   // S-104 look (decision 0016) and the user's dates (M-279, M-280).
   "M-279": "Your dates: {start} – {end} · {status}",
   "M-279a": "{days} days left",
