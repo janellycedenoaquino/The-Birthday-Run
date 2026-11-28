@@ -455,7 +455,7 @@ flowchart TD
 7. **Problems say what to do next** ([NN/g](https://www.nngroup.com/articles/error-messages-scoring-rubric/)).
 8. **Friendly and casual, but plain** on money, data and account text ([NN/g tone](https://www.nngroup.com/articles/tone-voice-users/)).
 
-Template M-, API-, E- texts apply unchanged. Placeholders in `{braces}` are filled as text. Plurals: one message per form where shown (`{days}` = 1 uses the singular ID). Dates: "Oct 6" style in the user's time zone; times "10:00 AM".
+Template M-, API-, E- texts apply unchanged, except these (owner, 2026-11-28; issue #111): M-9 "Google sign-in was canceled. Try again, or sign in another way." · API-1 "You've been signed out. Sign in again." · M-20 "Confirm it's you to change this." Placeholders in `{braces}` are filled as text. Plurals: one message per form where shown (`{days}` = 1 uses the singular ID). Dates: "Oct 6" style in the user's time zone; times "10:00 AM".
 
 **Navigation and onboarding**
 - M-101 (C-101; owner, 2026-11-25: no "Discover" anywhere): "Rewards" · "My Rewards" (M-101b) · "Plan" (M-101d) · "History" (M-101c) · M-101f (C-101 signed out): "Get started" · M-299 (the phone tab bar's label): "Main"
@@ -505,13 +505,13 @@ Template M-, API-, E- texts apply unchanged. Placeholders in `{braces}` are fill
 - M-208a–d: "Any time" · "Within 1 day" · "Within 7 days" · "Within 14 days"
 - M-209: "Show more"
 - M-210: "Route"
-- M-211 (no enrollments): "You haven't added any programs yet. Find the ones you belong to in Rewards, then plan your run."
+- M-211 (no enrollments): "No programs yet. Add the ones you've joined in Rewards, then plan your run."
 - M-212: "Nothing left to pick up right now. Nice work."
 - M-215 (default Smart Grouping name): "Run {n}"
 
 **Discover and retailer details**
 - M-170 (categories; prototype order, owner's names 2026-11-25): "All" · "Food & drink" · "Retail" · "Beauty" · "Entertainment"
-- M-171: "No programs match that search." · M-171a: "Rewards" · M-171b: "Free birthday rewards from loyalty programs, each checked on the brand's own page." · M-171c: "Back to Rewards"
+- M-171: "No programs match. Try another name." · M-171a: "Rewards" · M-171b: "Free birthday rewards from loyalty programs, each checked on the brand's own page." · M-171c: "Back to Rewards"
 - M-172: "Showing rewards available in {state}. {hidden} hidden." · M-172b (a start is already set; applies the filter): "Show only my state" · M-173: "Show all"
 - M-174–M-177 (duration select): "Any length" · "Birthday only" · "Up to a week" · "Up to a month" · M-177a (checkbox beside it): "Can start before my birthday" · M-177b (button): "More filters"
 - M-178: "Showing {shown} of {total}"
@@ -527,7 +527,7 @@ Template M-, API-, E- texts apply unchanged. Placeholders in `{braces}` are fill
 - M-189a: "Purchase: {text}" · M-189b: "Membership: {text}" · M-189c: "Also: {text}"
 
 **Dialogs and reports**
-- M-185 / M-186 (delete pickup): "Delete this pickup?" / "It's removed from your history. If the reward is still open, it shows in My Rewards again."
+- M-185 / M-186 (delete pickup): "Delete this pickup?" / "It's removed from your history. If the reward is still open, it goes back to My Rewards."
 - M-187 / M-188 (delete group): "Delete {name}?" / "The group is deleted. Its rewards go back to your list to plan."
 - M-190: "Report a problem"
 - M-191: "What's wrong with {retailer}'s reward?"
@@ -555,11 +555,11 @@ Template M-, API-, E- texts apply unchanged. Placeholders in `{braces}` are fill
 
 **Plan**
 - M-220: "Plan your run" · M-221: "Planning for {start} to {end}"
-- M-222 (FR-40): "You have more groups or rewards than the free plan allows. You can still edit and delete them, but you can't add more until you're under the limit."
+- M-222 (FR-40): "You have more groups or rewards than the free plan allows. You can still edit or delete, but you can't add more until you're under the limit."
 - M-223: "Hide grouped" · M-224: "In: {groups}" · M-225: "Picked up"
 - M-226: "{count} selected" · M-228: "Add to group" · M-324 / M-324b (dialog title, decision 0028): "Add {count} rewards to a group" / "Add 1 reward to a group" · M-325: "Group the ones you'll pick up on the same trip." · M-326: "Other date" · M-327: "Where should they go?" · M-328 / M-328b (new group button): "Add {count} rewards" / "Add 1 reward" · M-329 / M-329b (existing group button): "Add {count} rewards to {group}" / "Add 1 reward to {group}" · M-330 / M-330b (group card): "{date} · {time} · {count} stops" / "{date} · {time} · 1 stop"
 - M-227: "These end before your pickup: {retailers}. You can still save."
-- M-229: "Suggest groups" · M-230: "Smart Grouping needs at least {needed} rewards with store locations that aren't in a group yet."
+- M-229: "Suggest groups" · M-230: "Smart Grouping needs {needed} or more ungrouped rewards with a store location."
 - M-231: "Left out (no store location): {retailers}" · M-232: "Apply all"
 - M-233: "Your groups" · M-234: "Pickup: {date} at {time}"
 - M-235 (FR-9): "This pickup is outside your birthday window. Change the date."
@@ -569,9 +569,9 @@ Template M-, API-, E- texts apply unchanged. Placeholders in `{braces}` are fill
 - M-242 (group name with control characters): "Remove line breaks and tabs from the name." (blank and too long reuse Template M-35 / M-36)
 
 **History and settings**
-- M-250: "History" · M-251: "{year} Birthday Run" · M-252: "Nothing picked up yet." · M-253: "No pickups yet. When you mark a reward picked up, it shows here."
+- M-250: "History" · M-251: "{year} Birthday Run" · M-252: "Nothing picked up yet." · M-253: "No pickups yet. Mark a reward picked up and it shows here."
 - M-254: "Pickup saved." · M-255: "Pickup deleted."
-- M-256: "Used to work out which day it is for you and when reminder emails go out."
+- M-256: "So your countdowns and reminder emails match your clock."
 - M-257: "Birthday saved."
 - M-258: "One email when it's time to plan (up to a month before your birthday), and one when rewards are about to end."
 - M-259 / M-260: "Reminders on." / "Reminders off."
@@ -596,7 +596,7 @@ Template M-, API-, E- texts apply unchanged. Placeholders in `{braces}` are fill
 | BR-10 | "This reward isn't open right now. It may have ended or not started yet." |
 | BR-11 | "We couldn't find that. It may have been deleted. Refresh the page." |
 | BR-22 | "Add this program first, then mark it picked up." |
-| BR-12 (field `zip`) | "We don't recognise that ZIP code." |
+| BR-12 (field `zip`) | "We don't recognize that ZIP code." |
 | BR-13 | "We couldn't look up stores right now, so these stops have no map pin. Try again later." |
 | BR-14 | "You've already reported this one. We're checking it." |
 | BR-15 | "Premium isn't available yet." |

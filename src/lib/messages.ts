@@ -15,8 +15,7 @@ export const M = {
   "M-6": "The security check didn't work. Please try again.",
   "M-7": "Something went wrong. Please try again.",
   "M-8": "Didn't get it? Check your spam folder, or try again in a minute.",
-  "M-9":
-    "Google sign-in was cancelled. You can try again or use another way to sign in.",
+  "M-9": "Google sign-in was canceled. Try again, or sign in another way.",
   "M-10": "Please turn on JavaScript to continue.",
   "M-11":
     "This link has expired or has already been used. Links from our emails work once.",
@@ -25,7 +24,7 @@ export const M = {
   "M-13": "This link has expired or has already been used.",
 
   // Guards and edge cases
-  "API-1": "Your session has ended. Please sign in again.",
+  "API-1": "You've been signed out. Sign in again.",
   "API-2": "Enter the code from your authenticator app to continue.",
   "API-3": "Choose a password to finish setting up your account.",
   "API-4": "Please check the fields below.",
@@ -42,7 +41,7 @@ export const M = {
 
   // Account and settings
   "M-19": "That password isn't right. Try again.",
-  "M-20": "For your security, confirm it's you before changing this.",
+  "M-20": "Confirm it's you to change this.",
   "M-21": "Name saved.",
   "M-22": "Password changed. You've been signed out on your other devices.",
   "M-23": "You sign in with Google, so there's no password to change.",
@@ -78,8 +77,7 @@ export const M = {
   "M-106": "We only need the month and day, never the year.",
   "M-107": "Time zone: {timeZone}. You can change it in Settings.",
   "M-108": "Continue",
-  "M-256":
-    "Used to work out which day it is for you and when reminder emails go out.",
+  "M-256": "So your countdowns and reminder emails match your clock.",
   "M-257": "Birthday saved.",
   "M-278":
     "In years without Feb 29 we count Feb 28. Some brands use Mar 1, so check their app.",
@@ -94,7 +92,7 @@ export const M = {
   "M-111b": "Choose programs to continue",
   "M-111c": "Skip for now",
   "M-118": "Step {step} of 2",
-  "M-171": "No programs match that search.",
+  "M-171": "No programs match. Try another name.",
   "M-171a": "Rewards",
   "M-171b":
     "Free birthday rewards from loyalty programs, each checked on the brand's own page.",
@@ -131,7 +129,7 @@ export const M = {
   "M-207": "Your rewards open on {date}. Add programs or plan your run now.",
   "M-209": "Show more",
   "M-211":
-    "You haven't added any programs yet. Find the ones you belong to in Rewards, then plan your run.",
+    "No programs yet. Add the ones you've joined in Rewards, then plan your run.",
   "M-212": "Nothing left to pick up right now. Nice work.",
   "M-276": "Go early: some brands end it at midnight their time.",
   "M-101c": "History",
@@ -143,12 +141,12 @@ export const M = {
   "M-117": "Use {limit} characters or fewer.",
   "M-185": "Delete this pickup?",
   "M-186":
-    "It's removed from your history. If the reward is still open, it shows in My Rewards again.",
+    "It's removed from your history. If the reward is still open, it goes back to My Rewards.",
   "M-129d": "Everything you've picked up.",
   "M-250": "History",
   "M-251": "{year} Birthday Run",
   "M-252": "Nothing picked up yet.",
-  "M-253": "No pickups yet. When you mark a reward picked up, it shows here.",
+  "M-253": "No pickups yet. Mark a reward picked up and it shows here.",
   "M-254": "Pickup saved.",
   "M-255": "Pickup deleted.",
   "BR-8b": "Choose a date between {start} and {end}.",
@@ -161,7 +159,7 @@ export const M = {
   "M-220": "Plan your run",
   "M-221": "Planning for {start} to {end}",
   "M-222":
-    "You have more groups or rewards than the free plan allows. You can still edit and delete them, but you can't add more until you're under the limit.",
+    "You have more groups or rewards than the free plan allows. You can still edit or delete, but you can't add more until you're under the limit.",
   "M-223": "Hide grouped",
   "M-224": "In: {groups}",
   "M-225": "Picked up",
@@ -183,7 +181,7 @@ export const M = {
   "M-215": "Run {n}",
   "M-229": "Suggest groups",
   "M-230":
-    "Smart Grouping needs at least {needed} rewards with store locations that aren't in a group yet.",
+    "Smart Grouping needs {needed} or more ungrouped rewards with a store location.",
   "M-231": "Left out (no store location): {retailers}",
   "M-232": "Apply all",
   "M-233": "Your groups",
@@ -442,7 +440,7 @@ export const M = {
   "M-321": "You're not signed in",
   "M-322":
     "We didn't sign you in. If someone sent you that link, you can ignore it.",
-  "BR-12": "We don't recognise that ZIP code.",
+  "BR-12": "We don't recognize that ZIP code.",
   "BR-13":
     "We couldn't look up stores right now, so these stops have no map pin. Try again later.",
 } as const;

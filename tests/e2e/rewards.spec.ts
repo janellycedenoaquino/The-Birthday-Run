@@ -204,7 +204,7 @@ test("My Rewards: the list, filters, pages, and the other views (FR-12–FR-16, 
   await expect(page.getByText("Pickup deleted.")).toBeVisible();
   await expect(
     page.getByText(
-      "No pickups yet. When you mark a reward picked up, it shows here.",
+      "No pickups yet. Mark a reward picked up and it shows here.",
     ),
   ).toBeVisible();
   await page.goto("/rewards");
@@ -226,7 +226,7 @@ test("My Rewards: the list, filters, pages, and the other views (FR-12–FR-16, 
   await block.getByRole("button", { name: "Delete" }).click();
   await expect(
     page.getByText(
-      "No pickups yet. When you mark a reward picked up, it shows here.",
+      "No pickups yet. Mark a reward picked up and it shows here.",
     ),
   ).toBeVisible();
   // Someone else's or a made-up ID shows no confirmation at all.

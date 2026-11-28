@@ -184,7 +184,7 @@ describe("lookupZip (FR-30, FR-5)", () => {
     const r = await lookupZip({ start: { kind: "zip", zip: "7030" } });
     expect(r).toMatchObject({
       ok: false,
-      fieldErrors: { zip: ["We don't recognise that ZIP code."] },
+      fieldErrors: { zip: ["We don't recognize that ZIP code."] },
     });
     expect(db.rpc).not.toHaveBeenCalled();
   });
@@ -337,7 +337,7 @@ describe("findStops (FR-31, FR-32, FR-34)", () => {
     });
     expect(r).toMatchObject({
       ok: false,
-      fieldErrors: { zip: ["We don't recognise that ZIP code."] },
+      fieldErrors: { zip: ["We don't recognize that ZIP code."] },
     });
     expect(db.rpc.mock.calls.some(([fn]) => fn === "nearby_stores")).toBe(
       false,
