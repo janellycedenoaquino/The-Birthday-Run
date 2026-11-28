@@ -139,7 +139,7 @@ The home of these lists is ROADMAP.md; this is a copy for convenience.
 | Components and data flow | DESIGN §2 |
 | Tables, fields, RLS rules | DESIGN §3 |
 | Threats, privacy, legal | DESIGN §4 (T-101+) |
-| Free-tier limits, pausing, monitoring, backups, rollback, payments runbook, risks | DESIGN §5 |
+| Free-tier limits, pausing, monitoring, backups, rollback, payments runbook, risks, viral runbook (§5.9) | DESIGN §5 |
 | Folders, access levels, error codes, rate limits, env vars | BUILD §0 |
 | How to build a feature and its tests | BUILD F-n |
 | CI, deployment, import order | BUILD "CI, deployment and migrations" |

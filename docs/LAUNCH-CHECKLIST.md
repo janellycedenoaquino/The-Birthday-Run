@@ -66,6 +66,11 @@ Two launches (ROADMAP): **v1** after phase 4 and **v2 sign-off** after phase 7 (
 - [ ] Live Stripe keys, webhook endpoint, price set; a real-card test and refund
 - [ ] Privacy policy and terms updated for paid plans
 
+## If it takes off (DESIGN §5.9)
+- [ ] Usage warning emails turned on in Resend, Vercel and Supabase, where the free plan offers them
+- [ ] Owner decided on a license file for the public repo (DESIGN §5.9 "Copying")
+- [ ] Before any planned push (a Reddit post, press): Resend plan and `email_sent` cap checked, `Sb-Forwarded-For` decided (DESIGN §5.9 steps 1–2)
+
 ## After each launch (first week)
 - [ ] Check Sentry and the cron/Action runs daily
 - [ ] Count the metrics on the "Decide" date in ROADMAP
