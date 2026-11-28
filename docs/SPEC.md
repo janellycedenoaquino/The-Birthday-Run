@@ -455,7 +455,7 @@ flowchart TD
 7. **Problems say what to do next** ([NN/g](https://www.nngroup.com/articles/error-messages-scoring-rubric/)).
 8. **Friendly and casual, but plain** on money, data and account text ([NN/g tone](https://www.nngroup.com/articles/tone-voice-users/)).
 
-Template M-, API-, E- texts apply unchanged, except these (owner, 2026-11-28; issue #111): M-9 "Google sign-in was canceled. Try again, or sign in another way." · API-1 "You've been signed out. Sign in again." · M-20 "Confirm it's you to change this." Placeholders in `{braces}` are filled as text. Plurals: one message per form where shown (`{days}` = 1 uses the singular ID). Dates: "Oct 6" style in the user's time zone; times "10:00 AM".
+Template M-, API-, E- texts apply unchanged, except these (owner, 2026-11-28; issue #111): M-9 "Google sign-in was canceled. Try again, or sign in another way." · API-1 "You've been signed out. Sign in again." · M-20 "Confirm it's you to change this." · E-2 body "Tap the button to sign in. It works once." · E-4 button "Go to My Rewards" → `{site}/rewards` (the app has no dashboard) Placeholders in `{braces}` are filled as text. Plurals: one message per form where shown (`{days}` = 1 uses the singular ID). Dates: "Oct 6" style in the user's time zone; times "10:00 AM".
 
 **Navigation and onboarding**
 - M-101 (C-101; owner, 2026-11-25: no "Discover" anywhere): "Rewards" · "My Rewards" (M-101b) · "Plan" (M-101d) · "History" (M-101c) · M-101f (C-101 signed out): "Get started" · M-299 (the phone tab bar's label): "Main"
