@@ -10,6 +10,8 @@ import {
   cycleFor,
   daysLeft,
   formatDate,
+  formatTime,
+  pickupDayChoices,
   headerState,
   isValidMonthDay,
   isWithinMinutes,
@@ -607,5 +609,30 @@ describe("the next birthday right after a birthday (S-101 finish, S-103 line)", 
     const w = windowFor({ month: 6, day: 15 }, [], d("2026-06-20"));
     expect(w.planning.birthday).toBe("2026-06-15");
     expect(w.nextBirthday).toBe("2027-06-15");
+  });
+});
+
+describe("Add to group dialog helpers (decision 0028)", () => {
+  it("formats a chip day and a 24-hour pickup time", () => {
+    expect(formatDate(d("2026-11-28"), "day")).toBe("Sat, Nov 28");
+    expect(formatTime("17:00")).toBe("5:00 PM");
+    expect(formatTime("00:05")).toBe("12:05 AM");
+    expect(formatTime("12:30")).toBe("12:30 PM");
+    expect(formatTime("09:00")).toBe("9:00 AM");
+  });
+
+  it("offers the default day and the next two, only inside the plan range", () => {
+    const range = { min: "2026-11-01", max: "2026-11-29" };
+    expect(pickupDayChoices(d("2026-11-27"), range)).toEqual([
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+    ]);
+    // The range ends tomorrow: only two chips, then "Other date".
+    expect(pickupDayChoices(d("2026-11-28"), range)).toEqual([
+      "2026-11-28",
+      "2026-11-29",
+    ]);
+    expect(pickupDayChoices(d("2026-12-05"), range)).toEqual([]);
   });
 });

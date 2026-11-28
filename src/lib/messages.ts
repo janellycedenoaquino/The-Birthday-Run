@@ -168,6 +168,18 @@ export const M = {
   "M-226": "{count} selected",
   "M-227": "These end before your pickup: {retailers}. You can still save.",
   "M-228": "Add to group",
+  // The Add to group dialog's look (decision 0028).
+  "M-324": "Add {count} rewards to a group",
+  "M-324b": "Add 1 reward to a group",
+  "M-325": "Group the ones you'll pick up on the same trip.",
+  "M-326": "Other date",
+  "M-327": "Where should they go?",
+  "M-328": "Add {count} rewards",
+  "M-328b": "Add 1 reward",
+  "M-329": "Add {count} rewards to {group}",
+  "M-329b": "Add 1 reward to {group}",
+  "M-330": "{date} · {time} · {count} stops",
+  "M-330b": "{date} · {time} · 1 stop",
   "M-215": "Run {n}",
   "M-229": "Suggest groups",
   "M-230":
