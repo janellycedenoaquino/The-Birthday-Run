@@ -66,7 +66,7 @@ export const LOGO_ASPECTS: Readonly<Record<string, number>> = {
   "finish-line.png": 1.6,
   "firehouse-subs.png": 1,
   "foot-locker.png": 1.59,
-  "friendlys.png": 1.065,
+  "friendlys.png": 0.997,
   "gap.png": 1.249,
   "glossier.png": 1.243,
   "great-american-cookies.svg": 11.062,
