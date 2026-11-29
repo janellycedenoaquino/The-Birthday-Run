@@ -97,7 +97,7 @@ test("premium: ZIP start → map, numbered stops, no-pin row and one Google link
   const r = route(page);
   await r.getByLabel("ZIP code").fill("12345");
   await r.getByRole("button", { name: "Use ZIP" }).click();
-  await expect(r.getByText("We don't recognise that ZIP code.")).toBeVisible();
+  await expect(r.getByText("We don't recognize that ZIP code.")).toBeVisible();
 
   await r.getByLabel("ZIP code").fill(ZIP);
   await r.getByRole("button", { name: "Use ZIP" }).click();

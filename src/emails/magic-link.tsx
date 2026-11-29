@@ -14,7 +14,7 @@ export default function Email() {
       siteUrl={SITE_URL}
       preview={`Sign in to ${appConfig.name}`}
       heading={`Sign in to ${appConfig.name}`}
-      intro={"Use this button to sign in. It works once."}
+      intro={"Tap the button to sign in. It works once."}
       buttonLabel="Sign in"
       url={`${SITE_URL}/auth/confirm?token_hash=${TOKEN_HASH}&type=magiclink`}
       footnote="If you didn't ask for this, you can ignore this email."

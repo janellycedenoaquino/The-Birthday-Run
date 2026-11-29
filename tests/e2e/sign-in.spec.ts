@@ -201,7 +201,7 @@ test("a cancelled Google sign-in returns to S-4 with a neutral note (FR-5)", asy
   await page.goto("/auth/callback?error=access_denied");
   await expect(page).toHaveURL(/\/sign-in\?error=oauth_cancelled/);
   await expect(
-    page.getByText("Google sign-in was cancelled.", { exact: false }),
+    page.getByText("Google sign-in was canceled.", { exact: false }),
   ).toBeVisible();
 });
 
