@@ -8,7 +8,7 @@ Two launches (ROADMAP): **v1** after phase 4 and **v2 sign-off** after phase 7 (
 - [ ] Google sign-in tried by hand: new account, existing account, cancel
 - [ ] Tested on a real phone (iPhone and Android if possible) and one desktop browser
 - [ ] Empty, error and loading states look right (SPEC §3.3)
-- [ ] **F-14 done:** every retailer checked, with source and date; unverifiable ones held back (BUILD F-14); count recorded here: 100 live, 87 held back in `data/retailers-unverified.csv`, 4 removed (Golden Corral, Red Robin, Francesca's, Joann); checked 2026-11-23, PRs #31–#41. Most held-back rows state a reward but not its dates (app check: #21)
+- [ ] **F-14 done:** every retailer checked, with source and date; unverifiable ones held back (BUILD F-14); count recorded here: 138 live, 49 held back in `data/retailers-unverified.csv`, 4 removed (Golden Corral, Red Robin, Francesca's, Joann); first pass 2026-11-23 (PRs #31–#41), re-check 2026-11-28 under decisions/0029 (PRs #138–#145 and batch 16). The held-back rows show no birthday reward on their own pages, block automated and browser reads, or don't fit (kids-only, party bookings, pet birthdays: #146); app check: #21
 - [x] Signed-out Discover matches FR-2 (every non-retired retailer since decisions/0017, sign-up prompt at the end, removed retailers unreachable) *(2026-11-26: www.thebirthdayrun.com `/discover` signed out lists 100 retailers, the same 100 IDs as `data/retailers.csv`; the prompt shows; `/discover/` golden-corral, red-robin, francescas and joann return 404)*
 - [ ] Owner and both sisters granted premium on production (metric 4)
 
