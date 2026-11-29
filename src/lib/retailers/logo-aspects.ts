@@ -37,6 +37,7 @@ export const LOGO_ASPECTS: Readonly<Record<string, number>> = {
   "chicos.png": 1,
   "chilis.png": 1.984,
   "chipotle.png": 1,
+  "cinemark.png": 1,
   "cinnabon.png": 1,
   "claires.png": 1,
   "clinique.png": 3.528,
