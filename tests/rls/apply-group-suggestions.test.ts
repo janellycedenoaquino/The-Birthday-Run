@@ -27,6 +27,15 @@ const groupCount = async (user: TestUser) =>
   (await user.client.from("reward_groups").select("id")).data?.length ?? -1;
 const apply = (user: TestUser, groups: unknown) =>
   user.client.rpc("apply_group_suggestions", { p_groups: groups as never });
+// A group's retailer IDs, in their saved order.
+const itemOrder = async (user: TestUser, groupId: string) =>
+  (
+    await user.client
+      .from("reward_group_items")
+      .select("retailer_id")
+      .eq("group_id", groupId)
+      .order("position")
+  ).data?.map((i) => i.retailer_id);
 
 beforeAll(async () => {
   db = sql();
@@ -54,12 +63,7 @@ describe("apply_group_suggestions (FR-29)", () => {
     ]);
     expect(error).toBeNull();
     expect(data).toHaveLength(2);
-    const { data: items } = await premium.client
-      .from("reward_group_items")
-      .select("retailer_id")
-      .eq("group_id", data![0]!)
-      .order("position");
-    expect(items?.map((i) => i.retailer_id)).toEqual([ids[1], ids[0]]);
+    expect(await itemOrder(premium, data![0]!)).toEqual([ids[1], ids[0]]);
   });
 
   it("keeps a longer group in the order sent, dropping only repeats", async () => {
@@ -69,12 +73,7 @@ describe("apply_group_suggestions (FR-29)", () => {
       suggestion("Run 3", [...sent, sent[2]!]),
     ]);
     expect(error).toBeNull();
-    const { data: items } = await premium.client
-      .from("reward_group_items")
-      .select("retailer_id")
-      .eq("group_id", data![0]!)
-      .order("position");
-    expect(items?.map((i) => i.retailer_id)).toEqual(sent);
+    expect(await itemOrder(premium, data![0]!)).toEqual(sent);
   });
 
   it("a limit broken on the third group creates no groups at all", async () => {
