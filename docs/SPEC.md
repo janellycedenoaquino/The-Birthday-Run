@@ -573,7 +573,7 @@ Template M-, API-, E- texts apply unchanged, except these (owner, 2026-11-28; is
 - M-254: "Pickup saved." · M-255: "Pickup deleted."
 - M-256: "So your countdowns and reminder emails match your clock."
 - M-257: "Birthday saved."
-- M-258: "One email when it's time to plan (up to a month before your birthday), and one when rewards are about to end."
+- M-258: "Two emails: one to plan, up to a month before your birthday, and one when rewards are about to end."
 - M-259 / M-260: "Reminders on." / "Reminders off."
 - M-261: "You have Premium."
 - M-262: "Premium renews on {date}." · M-263: "Premium ends on {date}."

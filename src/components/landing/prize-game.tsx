@@ -89,6 +89,30 @@ function GameBoard({ logos }: { logos: GameLogo[] }) {
   });
   // Whether the visitor had paused the motion themselves before this round.
   const pausedBefore = useRef(false);
+  // The logos start loading when the sheet opens, not on Play, and a prize only uses a logo once
+  // it has loaded and decoded (issue #108). The game draws raw /retailers/ files; the tunnel shows
+  // PNGs through /_next/image, a different URL, so most of these aren't in the browser cache yet.
+  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const loadedRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    let live = true;
+    loadedRef.current = [];
+    imagesRef.current = logos.map((l, i) => {
+      const img = new Image();
+      img.src = `/retailers/${l.logoFile}`;
+      img
+        .decode()
+        .then(() => {
+          if (live && img.naturalWidth) loadedRef.current.push(i);
+        })
+        .catch(() => {}); // A logo that fails to load is left out; stars still fall.
+      return img;
+    });
+    return () => {
+      live = false;
+    };
+  }, [logos]);
 
   useEffect(() => playRef.current?.focus(), []);
 
@@ -107,11 +131,8 @@ function GameBoard({ logos }: { logos: GameLogo[] }) {
     fit();
     window.addEventListener("resize", fit);
 
-    const images = logos.map((l) => {
-      const img = new Image();
-      img.src = `/retailers/${l.logoFile}`;
-      return img;
-    });
+    const images = imagesRef.current;
+    const loaded = loadedRef.current;
     const css = (name: string) =>
       getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const colors = {
@@ -184,7 +205,7 @@ function GameBoard({ logos }: { logos: GameLogo[] }) {
       sinceSpawn += dt;
       while (sinceSpawn > spawnInterval(elapsed)) {
         sinceSpawn -= spawnInterval(elapsed);
-        prizes.push(newPrize(Math.random, w, elapsed, logos.length));
+        prizes.push(newPrize(Math.random, w, elapsed, loaded));
       }
       if (keys.left) target -= 400 * dt;
       if (keys.right) target += 400 * dt;
@@ -213,7 +234,7 @@ function GameBoard({ logos }: { logos: GameLogo[] }) {
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText("★", 0, 1);
-        } else if (img?.complete && img.naturalWidth) {
+        } else if (img) {
           // Same area for every logo (issue #107), so wordmarks aren't smaller than marks.
           const { width: iw, height: ih } = fitByArea(
             img.naturalWidth / img.naturalHeight,
@@ -288,7 +309,7 @@ function GameBoard({ logos }: { logos: GameLogo[] }) {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKey);
     };
-  }, [playing, logos]);
+  }, [playing]);
 
   // Motion stays paused for the whole round, and is given back when the round ends or the sheet
   // closes mid-round, unless the visitor had paused it.

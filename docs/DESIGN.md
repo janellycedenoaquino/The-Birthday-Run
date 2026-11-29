@@ -541,3 +541,22 @@ App additions to Template DESIGN §5.4. Security residuals are in §4.2.
 | Shared Resend quota with WishJar | Both apps' emails fail on a bad day | NFR-9; T-116 cap | D15 send budget |
 | Vercel Pro cost when turning payments on | Breaks the $0 budget | Owner's go-ahead only (SPEC §1) | Owner, later |
 | Reminder sent at an odd local hour (A-17) | Mild annoyance | Daily reconcile; content is about days, not hours | No |
+
+### 5.9 If it goes viral (runbook)
+Written 2026-11-28 (owner asked: "what if it goes viral and the code is public?"). The repo stays public (owner, 2026-11-28): copying is a smaller risk than running out of free-plan room. Every paid step is the owner's call (SPEC §1, $0 to run). Limits live in Template DESIGN §5.3 and §5.1 above; this section only says what runs out first and what to do.
+
+**What runs out first, in order (estimate, not measured):**
+1. **Sign-in and sign-up emails.** Every new user needs one. The hourly `email_sent` cap (Template D3, F-1) and Resend's daily limit, shared with WishJar (§5.8), are the app's real ceiling. When they run out, S-5 still shows M-1 (on purpose, so it never reveals whether an account exists; NFR-12), but no email arrives. The owner sees it as SMTP errors in Sentry; the visitor only sees M-8. **Do:** upgrade Resend (owner), raise `email_sent` to match, and pause WishJar's sending if it competes.
+2. **Supabase's per-IP auth limits.** Supabase sees Vercel's IPs, not the user's, so its per-IP sign-in limits apply to the whole app (Template D3, U3). **Do:** turn on `Sb-Forwarded-For` (Template D3) before a planned push; it's a Supabase auth setting, so the owner approves it.
+3. **Vercel Hobby Active CPU.** Every page is dynamic (Template D5), so traffic uses CPU directly. **Do:** move to Vercel Pro (owner). It's also required once the app earns money (§5.6).
+4. **Sentry's monthly error quota.** Alerts stop, and the app keeps working. **Do:** find and fix the error behind the flood; spike protection is already on (Template D24.16).
+5. **Vercel Web Analytics events.** Counting stops, and the app keeps working. **Do:** nothing urgent; Pro raises it.
+6. **Supabase's 500 MB database.** User rows are small (§5.1 estimate), so this comes last. **Do:** check Usage in the weekly glance.
+7. **OpenFreeMap** (Premium map only) has no SLA. **Do:** the D11 host switch.
+
+**Watch while traffic is high (daily, not weekly):** Resend's daily count, Sentry, Vercel Usage, Supabase Usage. Turn on each service's own usage warning emails where the free plan offers them (LAUNCH-CHECKLIST).
+
+**Public code:**
+- **Copying.** The repo has no license, so all rights stay with the owner by default: people can view and fork on GitHub, but not reuse the code. A copy doesn't get the checked retailer data's upkeep, the domain or the users. The owner decides whether to add a license file that says this outright (LAUNCH-CHECKLIST).
+- **Attackers reading the code.** Nothing depends on the code being secret: RLS, server checks, rate limits and Turnstile hold anyway (CLAUDE.md security rules). More attention means more bots burning quotas (Template T18), which the limits above already guard.
+- **Going private later** stops new access but not copies already made, and puts CI back under the private-repo minutes limit (Template §5.3), which this repo's CI would use up within a month (measured 2026-11-28: about 1,980 CI minutes from Nov 1 to 28).

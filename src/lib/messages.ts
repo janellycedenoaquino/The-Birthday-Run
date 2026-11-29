@@ -241,7 +241,7 @@ export const M = {
   "BR-15": "Premium isn't available yet.",
   "BR-16": "You already have Premium.",
   "M-258":
-    "One email when it's time to plan (up to a month before your birthday), and one when rewards are about to end.",
+    "Two emails: one to plan, up to a month before your birthday, and one when rewards are about to end.",
   "M-259": "Reminders on.",
   "M-260": "Reminders off.",
   "M-270": "Turn off reminder emails?",

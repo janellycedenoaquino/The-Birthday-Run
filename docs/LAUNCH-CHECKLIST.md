@@ -8,7 +8,7 @@ Two launches (ROADMAP): **v1** after phase 4 and **v2 sign-off** after phase 7 (
 - [ ] Google sign-in tried by hand: new account, existing account, cancel
 - [ ] Tested on a real phone (iPhone and Android if possible) and one desktop browser
 - [ ] Empty, error and loading states look right (SPEC §3.3)
-- [ ] **F-14 done:** every retailer checked, with source and date; unverifiable ones held back (BUILD F-14); count recorded here: 100 live, 87 held back in `data/retailers-unverified.csv`, 4 removed (Golden Corral, Red Robin, Francesca's, Joann); checked 2026-11-23, PRs #31–#41. Most held-back rows state a reward but not its dates (app check: #21)
+- [ ] **F-14 done:** every retailer checked, with source and date; unverifiable ones held back (BUILD F-14); count recorded here: 140 live, 47 held back in `data/retailers-unverified.csv`, 4 removed (Golden Corral, Red Robin, Francesca's, Joann); first pass 2026-11-23 (PRs #31–#41), re-check 2026-11-28 under decisions/0029 (PRs #138–#147 and batch 17). The held-back rows show no birthday reward on their own pages, block automated and browser reads, or don't fit (kids-only, party bookings, pet birthdays: #146); app check: #21
 - [x] Signed-out Discover matches FR-2 (every non-retired retailer since decisions/0017, sign-up prompt at the end, removed retailers unreachable) *(2026-11-26: www.thebirthdayrun.com `/discover` signed out lists 100 retailers, the same 100 IDs as `data/retailers.csv`; the prompt shows; `/discover/` golden-corral, red-robin, francescas and joann return 404)*
 - [ ] Owner and both sisters granted premium on production (metric 4)
 
@@ -65,6 +65,11 @@ Two launches (ROADMAP): **v1** after phase 4 and **v2 sign-off** after phase 7 (
 - [ ] Stripe test mode (F-8): a sandbox with the Premium Product and monthly Price, the customer portal set to cancel at period end with no plan switching, "if all retries fail: cancel the subscription", and a webhook endpoint for BUILD F-8's eight events; a second sandbox's secret key saved as the GitHub secret `STRIPE_TEST_SECRET_KEY`, and CI's integration job shows metric 3 passing (not SKIPPED)
 - [ ] Live Stripe keys, webhook endpoint, price set; a real-card test and refund
 - [ ] Privacy policy and terms updated for paid plans
+
+## If it takes off (DESIGN §5.9)
+- [ ] Usage warning emails turned on in Resend, Vercel and Supabase, where the free plan offers them
+- [ ] Owner decided on a license file for the public repo (DESIGN §5.9 "Copying")
+- [ ] Before any planned push (a Reddit post, press): Resend plan and `email_sent` cap checked, `Sb-Forwarded-For` decided (DESIGN §5.9 steps 1–2)
 
 ## After each launch (first week)
 - [ ] Check Sentry and the cron/Action runs daily
