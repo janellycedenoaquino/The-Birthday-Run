@@ -62,6 +62,21 @@ describe("apply_group_suggestions (FR-29)", () => {
     expect(items?.map((i) => i.retailer_id)).toEqual([ids[1], ids[0]]);
   });
 
+  it("keeps a longer group in the order sent, dropping only repeats", async () => {
+    // Reversed IDs with a repeat: `select distinct` once hashed or sorted these (PR #138).
+    const sent = ids.slice(0, 8).reverse();
+    const { data, error } = await apply(premium, [
+      suggestion("Run 3", [...sent, sent[2]!]),
+    ]);
+    expect(error).toBeNull();
+    const { data: items } = await premium.client
+      .from("reward_group_items")
+      .select("retailer_id")
+      .eq("group_id", data![0]!)
+      .order("position");
+    expect(items?.map((i) => i.retailer_id)).toEqual(sent);
+  });
+
   it("a limit broken on the third group creates no groups at all", async () => {
     const before = await groupCount(premium);
     const { error } = await apply(premium, [
