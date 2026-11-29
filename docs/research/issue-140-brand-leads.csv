@@ -49,41 +49,41 @@ rank,name,lead_count,lead_sites,reward_as_leads_say,status,on_own_page,source_ur
 48,JCPenney,2,HS FB,$10 CashPass,held: needs owner decision,"$10 CashPass in birth month only at Insider tier ($100/yr spend) and up; base tier: ""No birthday CashPass bonus""; Tier-gated, like Edible",https://www.jcpenney.com/rewards
 49,Joe's Crab Shack,2,SD HS,Birthday offer,held: needs owner decision,$25 birthday reward via Landry's Select Club during birth month; Same Landry's $25 fee question,https://www.joescrabshack.com/faqs/
 50,Juice It Up!,2,HS FB,Birthday reward,added (PR #151),"Free birthday reward, valid 15 days from issue; Needs a transaction before the birthday and sign-up the month before",https://juiceitup.com/rewards-program-terms-conditions/
-51,Kona Grill,2,MP FB,$50 via ONE Group,added in this PR,"$50 birthday reward added on or around your birthday, expires 30 days from activation; dine-in (Friends with Benefits, The ONE Group)",https://konagrill.com/loyalty/
+51,Kona Grill,2,MP FB,$50 via ONE Group,added (PR #152),"$50 birthday reward added on or around your birthday, expires 30 days from activation; dine-in (Friends with Benefits, The ONE Group)",https://konagrill.com/loyalty/
 52,Lancome,2,HS FB,Birthday gift / 20% off $100,not confirmed yet: own page unreadable,lancome-usa.com returns 403,
 53,MAC Cosmetics,2,HS MP,Birthday gift,held: needs owner decision,Free birthday gift bag for Silver and Gold tiers only ($150+ a year); not Bronze,https://www.maccosmetics.com/pages/mac-lover
 54,McAlister's Deli,2,HS FB,Free treat or cookie,skipped: no birthday reward on its own pages,Rewards page and FAQ name no birthday reward; FAQ answers did not load,https://www.mcalistersdeli.com/rewards
-55,McDonald's,2,MP FB,App birthday reward,not confirmed yet: own page unreadable,mcdonalds.com rewards page returns 403,
+55,McDonald's,2,MP FB,App birthday reward,"held: app only, owner saw it","Owner saw a birthday gift in the McDonald's app (2026-11-29); web rewards page shows none. Needs the item and how long it lasts, from the app",https://www.mcdonalds.com/us/en-us/mymcdonalds.html
 56,O'Charley's,2,SD HS,Birthday surprise,skipped: company closing,Site shows only an Assignment for the Benefit of Creditors notice (2026-09-14),https://www.ocharleys.com/
-57,Old Chicago,2,HS FB,Free pizza,added in this PR,FREE Pizza on your birthday (OC Rewards); size and window not stated,https://oldchicago.com/rewards/
+57,Old Chicago,2,HS FB,Free pizza,added (PR #152),FREE Pizza on your birthday (OC Rewards); size and window not stated,https://oldchicago.com/rewards/
 58,Pei Wei,2,MP FB,Small appetizer,confirmed; waiting for a dark logo,"Free Small Appetizer, loads 7 days before your birthday, valid 14 days; free; 13+",https://www.peiwei.com/info/rewards-faqs/
 59,Perkins,2,HS FB,Birthday offer,not confirmed yet: own page unreadable,perkinsrestaurants.com returns 403,
 60,Potbelly,2,HS TT,"Cookie, Dream Bar, shake or entree by tier",not confirmed yet: own page unreadable,potbelly.com returns 403,
-61,Publix,2,HS MP,Free ice cream or bar cake,added in this PR,Birthday treat on us (Club Publix); item not named; birthday saved 10 days before,https://clubpublix.com/faq/
-62,Quiznos,2,SD FB,BOGO sub,added in this PR,Buy one get one regular sub (Toasty Points); window not stated,https://www.quiznos.com/loyalty/
+61,Publix,2,HS MP,Free ice cream or bar cake,added (PR #152),Birthday treat on us (Club Publix); item not named; birthday saved 10 days before,https://clubpublix.com/faq/
+62,Quiznos,2,SD FB,BOGO sub,added (PR #152),Buy one get one regular sub (Toasty Points); window not stated,https://www.quiznos.com/loyalty/
 63,Rainforest Cafe,2,HS FB,$25 via Landry's,held: needs owner decision,"$25 birthday reward in birth month, but through Landry's Select Club (same $25 joining fee question as Landry's)",https://www.rainforestcafe.com/faqs/
 64,Redbox,2,HS FB,Free rental,not confirmed yet: own page unreadable,redbox.com does not resolve (DNS); may be gone,
-65,Scooter's Coffee,2,HS MP,Free drink up to $6,added in this PR,"200/300/400 Birthday Smiles by tier, auto-loaded 3 days before your birthday; points, not a drink",https://www.scooterscoffee.com/faq
+65,Scooter's Coffee,2,HS MP,Free drink up to $6,added (PR #152),"200/300/400 Birthday Smiles by tier, auto-loaded 3 days before your birthday; points, not a drink",https://www.scooterscoffee.com/faq
 66,Smokey Bones,2,HS FB,Birthday treat,not confirmed yet: own page unreadable,"Homepage returns only ""Failed to retrieve auth token.""",
-67,Steak 'n Shake,2,SD HS,Free shake / menu item,skipped: no birthday reward on its own pages,Rewards page and FAQ name no birthday reward,https://www.steaknshake.com/rewards-faq/
+67,Steak 'n Shake,2,SD HS,Free shake / menu item,not confirmed yet: check in the app,"Rewards, FAQ and /club/ pages have no birthday text; an AI search summary claims a birthday shake in the app",https://www.steaknshake.com/rewards-faq/
 68,The Children's Place,2,HS FB,20% off in child's birthday month,not confirmed yet: own page unreadable,My Place Rewards page not reached,
 69,The Container Store,2,HS FB,15%+ birthday discount,not confirmed yet: own page unreadable,containerstore.com redirect not readable,
-70,The Fresh Market,2,SD HS,Free slice of birthday cake,added in this PR,Annual Birthday Reward in your birthday month; item not named; free; not all stores,https://www.thefreshmarket.com/loyalty
+70,The Fresh Market,2,SD HS,Free slice of birthday cake,added (PR #152),Annual Birthday Reward in your birthday month; item not named; free; not all stores,https://www.thefreshmarket.com/loyalty
 71,The Old Spaghetti Factory,2,SD FB,Birthday surprise,held: needs owner decision,"Only a birthday ""surprise"" (OSF Rewards); like Earl of Sandwich",https://www.osf.com/join-osf-rewards/
 72,"The ONE Group (STK, Kona Grill)",2,MP FB,$50 dining reward,confirmed; waiting for a dark logo,"STK: $50 Birthday Reward, sent 7-10 days before, expires 30 days from activation (Friends with Benefits)",https://togrp.com/friends-with-benefits/
 73,Uno Pizzeria & Grill,2,SD FB,Birthday dessert/coupon,confirmed; waiting for a dark logo,Birthday coupon if you spent $20+ in the 11 months before; item not named (UNO Extras),https://unos.com/unoextras/faqs/
-74,Which Wich,2,SD HS,Free Wich,added in this PR,"Free Wich on your birthday, redeemable up to 7 days; needs a purchase in the 11 months before (Vibe Club)",https://whichwich.com/vibe-club-rewards/
-75,Wienerschnitzel,2,SD HS,Free corndog,added in this PR,MORE FREE FOOD each year on your birthday (Wiener Lovers' Club); item not named; 18+,https://www.wienerschnitzel.com/join/
+74,Which Wich,2,SD HS,Free Wich,added (PR #152),"Free Wich on your birthday, redeemable up to 7 days; needs a purchase in the 11 months before (Vibe Club)",https://whichwich.com/vibe-club-rewards/
+75,Wienerschnitzel,2,SD HS,Free corndog,added (PR #152),MORE FREE FOOD each year on your birthday (Wiener Lovers' Club); item not named; 18+,https://www.wienerschnitzel.com/join/
 76,7 Brew,1,MP,Free drink any size,not confirmed yet: own page unreadable,No rewards page on 7brew.com; app link goes off-domain,
-77,7-Eleven,1,SD,Free Slurpee,added in this PR,FREE Slurpee during your birthday month (7REWARDS),https://www.7-eleven.com/7rewards
-78,Acapulco,1,HS,Free entree,added in this PR,"Complimentary entree on your birthday (Xperience Rewards, same page as El Torito)",https://xrg.myguestaccount.com/en-us/guest/eclub/enroll
+77,7-Eleven,1,SD,Free Slurpee,added (PR #152),FREE Slurpee during your birthday month (7REWARDS),https://www.7-eleven.com/7rewards
+78,Acapulco,1,HS,Free entree,added (PR #152),"Complimentary entree on your birthday (Xperience Rewards, same page as El Torito)",https://xrg.myguestaccount.com/en-us/guest/eclub/enroll
 79,Adagio Teas,1,SD,5% off,skipped: no birthday reward on its own pages,Homepage and loyalty FAQ name no birthday reward,https://www.adagio.com/faq/loyalty_program.html
 80,adidas,1,MP,"Gift after 1,000 points",not confirmed yet: own page unreadable,adidas.com adiClub page returns 403,
 81,Aeropostale,1,HS,Birthday gift,held: needs owner decision,$10 CashPass birthday gift for Insider tier and above only ($100+ a year),https://www.aeropostale.com/rewards.html
 82,Albertsons / Safeway family,1,HS,Freebies up to $10,skipped: no birthday reward on its own pages,Safeway forU and Albertsons pages name no birthday reward,https://www.safeway.com/foru/rewards.html
 83,American Girl,1,HS,Birthday offer,skipped: no birthday reward on its own pages,AG Rewards page names no birthday offer,https://www.americangirl.com/pages/american-girl-rewards
-84,Anastasia Beverly Hills,1,HS,Birthday gift,added in this PR,100 points added to your account on your birthday (ABH loyalty); online only; US 18+,https://www.anastasiabeverlyhills.com/pages/loyalty-terms
-85,Andy's Frozen Custard,1,SD,Birthday treat,added in this PR,Free small cake cone in your birthday month (#FANdys Loyalty),https://www.eatandys.com/loyalty/
+84,Anastasia Beverly Hills,1,HS,Birthday gift,added (PR #152),100 points added to your account on your birthday (ABH loyalty); online only; US 18+,https://www.anastasiabeverlyhills.com/pages/loyalty-terms
+85,Andy's Frozen Custard,1,SD,Birthday treat,added (PR #152),Free small cake cone in your birthday month (#FANdys Loyalty),https://www.eatandys.com/loyalty/
 86,Atlanta Bread,1,SD,Birthday reward,skipped: no birthday reward on its own pages,Rise Rewards page and FAQ name no birthday reward,https://atlantabread.com/rise-rewards-faq/
 87,B&B Theatres,1,SD,Free #1 combo,confirmed; waiting for a dark logo,"FREE #1 combo coupon, sent 7 days before your birthday, valid 30 days (Backstage Pass, free)",https://www.bbtheatres.com/faq/
 88,Banana Republic,1,MP,Birthday gift,held: needs owner decision,"Birthday gift chosen by Gap Inc. for ""eligible program members"" only (Encore); tier rules not read",https://bananarepublic.gap.com/customerService/info.do?cid=1098875
@@ -91,64 +91,64 @@ rank,name,lead_count,lead_sites,reward_as_leads_say,status,on_own_page,source_ur
 90,Bertucci's,1,SD,Birthday gift,skipped: no birthday reward on its own pages,eClub asks for birthday but names no birthday reward,https://www.bertuccis.com/eclub/
 91,Best Buy,1,FB,Birthday coupon,skipped: no birthday reward on its own pages,My Best Buy page and program rules name no birthday reward,https://www.bestbuy.com/site/misc/my-best-buy-program-rules/pcmcat311100050001.c?id=pcmcat311100050001
 92,BGR The Burger Joint,1,FB,Free shake,skipped: no birthday reward on its own pages,Homepage and terms name no birthday reward (rewards are in the Thanx app),https://www.bgrtheburgerjoint.com/
-93,Big Al's Steaks,1,FB,Free cheesesteak,added in this PR,Free Birthday Cheesesteak page with sign-up form; terms not stated,https://bigalssteaks.com/index.php/about/free-birthday-cheesesteak
-94,Big Boy,1,SD,Free dessert,added in this PR,"A birthday dessert, on us (Email Club, free)",https://www.bigboy.com/email-club
+93,Big Al's Steaks,1,FB,Free cheesesteak,added (PR #152),Free Birthday Cheesesteak page with sign-up form; terms not stated,https://bigalssteaks.com/index.php/about/free-birthday-cheesesteak
+94,Big Boy,1,SD,Free dessert,added (PR #152),"A birthday dessert, on us (Email Club, free)",https://www.bigboy.com/email-club
 95,Biggby Coffee,1,SD,Free drink up to 24oz,skipped: no birthday reward on its own pages,"Loyalty terms name no birthday reward (buy 12, 13th free)",https://biggby.com/loyalty-terms-conditions/
-96,Biscuitville,1,SD,Free treat,added in this PR,Free Birthday Biscuit (Biscuit Club),https://biscuitville.com/biscuit-club/
+96,Biscuitville,1,SD,Free treat,added (PR #152),Free Birthday Biscuit (Biscuit Club),https://biscuitville.com/biscuit-club/
 97,Blimpie,1,FB,"Free 6"" sub",skipped: no birthday reward on its own pages,Rewards FAQ uses birthday only as a profile field,https://www.blimpie.com/deals/
 98,Bobbi Brown,1,HS,$10 off $30,not confirmed yet: own page unreadable,bobbibrowncosmetics.com returns 403,
 99,Boden,1,SD,$10 off,skipped: no birthday reward on its own pages,US homepage names no birthday offer (help pages not read),https://us.boden.com/
 100,Boiling Point,1,SD,Free hotpot and drink,confirmed; waiting for a dark logo,"One voucher for 50% off any hot soup, delivered 7 days before, redeem within 15 days (BP Rewards); not the lead's free hotpot",https://www.bpgroupusa.com/app.html
-101,Boston's Pizza,1,FB,Free dessert,not checked yet,,
-102,Brio Italian Grille,1,SD,Free chocolate cake,not checked yet,,
-103,Bubba Gump Shrimp Co.,1,FB,Birthday special,not checked yet,,
-104,Buddy's Pizza,1,SD,Free 4-square pizza,not checked yet,,
-105,Bumble and bumble,1,HS,15% off,not checked yet,,
-106,Buona Beef,1,SD,Free sandwich,not checked yet,,
-107,Buttermilk Sky Pie,1,HS,Free mini pie with pie purchase,not checked yet,,
-108,California Tortilla,1,SD,Free burrito,not checked yet,,
-109,Calvin Klein,1,HS,Birthday gift,not checked yet,,
-110,Cantina Laredo,1,HS,Free dessert,not checked yet,,
-111,Captain D's,1,FB,Birthday offer,not checked yet,,
-112,Champs Sports,1,FB,Birthday surprise,not checked yet,,
-113,Charley's Cheesesteaks,1,SD,Free treat,not checked yet,,
-114,Chevys Fresh Mex,1,FB,Free entree,not checked yet,,
-115,Church's Texas Chicken,1,MP,"Free side, pie or drink",not checked yet,,
-116,Claim Jumper,1,HS,Birthday reward,not checked yet,,
-117,CMX Cinemas,1,SD,Free movie ticket,not checked yet,,
-118,Columbia Sportswear,1,FB,20% off,not checked yet,,
-119,Converse,1,SD,20% off,not checked yet,,
-120,Cotton Patch Cafe,1,SD,Free dessert,not checked yet,,
-121,Cousins Subs,1,FB,Birthday reward,not checked yet,,
-122,Dickey's Barbecue Pit,1,FB,Birthday surprise,not checked yet,,
-123,Duke's Seafood,1,SD,Free entree or dessert,not checked yet,,
-124,East Coast Wings + Grill,1,FB,$10 reward,not checked yet,,
-125,Eddie Bauer,1,HS,Birthday discount,not checked yet,,
-126,El Chico,1,SD,Free brownie sundae,not checked yet,,
-127,Fazoli's,1,HS,Birthday offer,not checked yet,,
-128,Firebirds Wood Fired Grill,1,MS,Gift plus $10 off,not checked yet,,
-129,Fresh,1,FB,Birthday gift,not checked yet,,
-130,Genghis Grill,1,HS,BOGO bowl,not checked yet,,
-131,Good Times Burgers,1,HS,Birthday treat,not checked yet,,
-132,Graeter's,1,HS,Free cone,not checked yet,,
-133,Grand Lux Cafe,1,FB,Edible birthday card with meal,not checked yet,,
-134,Green Mill,1,HS,Free small pizza,not checked yet,,
-135,Happy Joe's,1,HS,Free Little Joe,not checked yet,,
-136,Hard Rock Cafe,1,MP,Free dessert with purchase,not checked yet,,
-137,Hooters,1,FB,10 free wings,not checked yet,,
-138,HuHot Mongolian Grill,1,HS,BOGO,not checked yet,,
-139,Ike's Love & Sandwiches,1,SD,Free sandwich,not checked yet,,
-140,IKEA,1,HS,$10 off plus free entree and dessert,not checked yet,,
-141,Islands Restaurants,1,SD,Free dessert,not checked yet,,
-142,J.Crew,1,HS,Birthday gift,not checked yet,,
-143,Jack's Family Restaurants,1,TT,Free shake,not checked yet,,
-144,Jeni's Splendid Ice Creams,1,SD,Free scoop,not checked yet,,
-145,Johnny Carino's,1,HS,Birthday surprise,not checked yet,,
-146,Johnny Rockets,1,SD,Free burger with purchase,not checked yet,,
-147,Jollibee,1,TT,Free pie,not checked yet,,
-148,Kate Somerville,1,HS,100 points,not checked yet,,
-149,Kwik Trip,1,HS,Birthday offer,not checked yet,,
-150,Kylie Cosmetics,1,HS,Birthday gift,not checked yet,,
+101,Boston's Pizza,1,FB,Free dessert,added in this PR,1 FREE Dessert on your birthday (MyBoston's Rewards); participating locations,https://www.bostons.com/my-rewards/index.html
+102,Brio Italian Grille,1,SD,Free chocolate cake,skipped: no birthday reward on its own pages,eClub asks for birthday but names no birthday reward,https://www.brioitalian.com/eclub/
+103,Bubba Gump Shrimp Co.,1,FB,Birthday special,held: needs owner decision,$25 Birthday Reward in birth month through Landry's Select Club (same joining-fee question as Landry's; #153),https://www.bubbagump.com/faq/
+104,Buddy's Pizza,1,SD,Free 4-square pizza,added in this PR,"Free 4-Square Cheese Pizza, loads 7 days before your birthday, valid 30 days (app loyalty club)",https://buddyspizza.com/rewards/
+105,Bumble and bumble,1,HS,15% off,not confirmed yet: own page unreadable,bumbleandbumble.com returns 403,
+106,Buona Beef,1,SD,Free sandwich,added in this PR,"Rewards page lists ""Birthday Treats""; treat not named (Buona Rewards)",https://buona.com/rewards/
+107,Buttermilk Sky Pie,1,HS,Free mini pie with pie purchase,added in this PR,"$5 off for your birthday (TOAST Loyalty, joined in the shop); not the lead's free mini pie",https://buttermilkskypie.com/want-a-free-pie-v2/
+108,California Tortilla,1,SD,Free burrito,added in this PR,Free burrito on your birthday for Burrito Elito Silver (entry) members; free to join,https://californiatortilla.com/burrito-elito/faqs/
+109,Calvin Klein,1,HS,Birthday gift,not confirmed yet: own page unreadable,calvinklein.us returns 403,
+110,Cantina Laredo,1,HS,Free dessert,skipped: no birthday reward on its own pages,Mobile club gives a sign-up queso; no birthday reward,https://www.cantinalaredo.com/join/
+111,Captain D's,1,FB,Birthday offer,added in this PR,Birthday Rewards expire in 30 days (My Captain D's Rewards); reward not named,https://www.captainds.com/faq/?tab=2
+112,Champs Sports,1,FB,Birthday surprise,added in this PR,"Free birthday gift for every FLX tier, upgraded at X2; gift not named; free to join",https://www.champssports.com/flx.html
+113,Charley's Cheesesteaks,1,SD,Free treat,added in this PR,"One free birthday treat: any size drink or shake, redeem up to 14 days after (Bite Club Rewards, free)",https://www.charleys.com/rewards/
+114,Chevys Fresh Mex,1,FB,Free entree,added in this PR,"Complimentary entree on your birthday (Xperience Rewards, same page as El Torito)",https://xrg.myguestaccount.com/en-us/guest/eclub/enroll
+115,Church's Texas Chicken,1,MP,"Free side, pie or drink",not confirmed yet: own page unreadable,churchs.com returns an empty page,
+116,Claim Jumper,1,HS,Birthday reward,not confirmed yet: own page unreadable,claimjumper.com returns 403,
+117,CMX Cinemas,1,SD,Free movie ticket,confirmed; waiting for a dark logo,"One complimentary birthday movie ticket, valid from the birthday for 60 days (CMX Rewards, free); 18+",https://www.cmxcinemas.com/cmx-rewards
+118,Columbia Sportswear,1,FB,20% off,not confirmed yet: own page unreadable,columbia.com returns 403,
+119,Converse,1,SD,20% off,not confirmed yet: own page unreadable,converse.com returns 403,
+120,Cotton Patch Cafe,1,SD,Free dessert,added in this PR,"Free birthday dessert, sent within 7 days of your birthday (eClub)",https://www.cottonpatch.com/club
+121,Cousins Subs,1,FB,Birthday reward,added in this PR,"Special birthday treat, sent 7 days before, valid 14 days after (21 days); needs a purchase or check-in; free; WI and IN",https://www.cousinssubs.com/rewards/frequently-asked-questions
+122,Dickey's Barbecue Pit,1,FB,Birthday surprise,added in this PR,Exclusive birthday treat (Big Yellow Cup Rewards); treat not named,https://www.dickeys.com/promos/loyalty
+123,Duke's Seafood,1,SD,Free entree or dessert,added in this PR,"Free entree on your birthday, or a party option (Email Club); WA only",https://www.dukesseafood.com/dukes-vip
+124,East Coast Wings + Grill,1,FB,$10 reward,confirmed; waiting for a dark logo,$10 birthday bonus (Taste the Rewards card),https://eastcoastwings.com/rewards/
+125,Eddie Bauer,1,HS,Birthday discount,skipped: no birthday reward on its own pages,Adventure Rewards pages and terms name no birthday reward,https://www.eddiebauer.com/pages/eddie-bauer-adventure-rewards-program-terms-and-conditions
+126,El Chico,1,SD,Free brownie sundae,skipped: no birthday reward on its own pages,Brownie sundae is the sign-up reward; no birthday reward,https://www.elchico.com/join/
+127,Fazoli's,1,HS,Birthday offer,added in this PR,"Free Birthday Dessert with an entree, from 7 days before your birthday (Fazoli's Rewards, free); 13+",https://fazolis.com/rewards-terms/
+128,Firebirds Wood Fired Grill,1,MS,Gift plus $10 off,added in this PR,"$10 OFF emailed 7 days before your birthday, valid 2 weeks (Inner Circle)",https://firebirdsrestaurants.com/loyalty-program
+129,Fresh,1,FB,Birthday gift,not confirmed yet: own page unreadable,fresh.com returns 403,
+130,Genghis Grill,1,HS,BOGO bowl,added in this PR,Birthday reward: buy one get one free (Genghis Rewards); items not named,https://www.genghisgrill.com/rewards/
+131,Good Times Burgers,1,HS,Birthday treat,skipped: no birthday reward on its own pages,Homepage names no birthday reward; rewards live on a third-party host (Thanx),https://goodtimesburgers.com/
+132,Graeter's,1,HS,Free cone,added in this PR,"Birthday reward given on the day, 1 week to redeem; needs a purchase in the last 12 months and 2 days before; reward not named (Sweet Rewards)",https://www.graeters.com/pages/help-sweet-rewards
+133,Grand Lux Cafe,1,FB,Edible birthday card with meal,held: needs owner decision,Edible Birthday Card for the birthday guest; tell the server; no loyalty program,https://www.grandluxcafe.com/about-us/frequently-asked-questions/
+134,Green Mill,1,HS,Free small pizza,added in this PR,"FREE small one-topping Deep Dish Pizza for your birthday (Green Mill Rewards, free); MN and WI",https://www.greenmill.com/rewards
+135,Happy Joe's,1,HS,Free Little Joe,added in this PR,FREE Little Joe on your birthday (Joe's REWARDS),https://happyjoes.com/rewards/
+136,Hard Rock Cafe,1,MP,Free dessert with purchase,skipped: no birthday reward on its own pages,Cafe site has no rewards program or birthday reward (Unity by Hard Rock not read),https://cafe.hardrock.com/currentpromotions.aspx
+137,Hooters,1,FB,10 free wings,added in this PR,10 free wings on your birthday (HootClub app); birthday saved the month before,https://www.hooters.com/about/app/
+138,HuHot Mongolian Grill,1,HS,BOGO,added in this PR,"BOGO for your birthday, deposited the Sunday before, valid two weeks (HuHot Rewards)",https://www.huhot.com/loyalty/hotclub-card-faq/
+139,Ike's Love & Sandwiches,1,SD,Free sandwich,added in this PR,Half off a sandwich; needs a $10+ purchase in the past year; added on the 1st of the birth month,https://www.ikessandwich.com/rewards/rewards-faq/
+140,IKEA,1,HS,$10 off plus free entree and dessert,held: needs owner decision,"Only a birthday ""surprise"" in the birth month (IKEA Family, free)",https://www.ikea.com/us/en/ikea-family/ikea-family-faq-pub89c591d0/
+141,Islands Restaurants,1,SD,Free dessert,not confirmed yet: own page unreadable,islandsrestaurants.com returns an empty page,
+142,J.Crew,1,HS,Birthday gift,confirmed; logo site blocks reads (try Chrome),"Birthday gift $15 (Green, free tier), $20 Navy, $25 Gold; birth month; birthday on file a week before (J.Crew Passport)",https://www.jcrew.com/company/rewards
+143,Jack's Family Restaurants,1,TT,Free shake,added in this PR,Birthday reward: a free shake every year (All About Rewards),https://www.eatatjacks.com/pages/rewards
+144,Jeni's Splendid Ice Creams,1,SD,Free scoop,added in this PR,A free scoop on your birthday (Splendid Rewards),https://jenis.com/pages/rewards
+145,Johnny Carino's,1,HS,Birthday surprise,skipped: no birthday reward on its own pages,E-Club and Pasta Points name no birthday reward,https://www.carinos.com/e-club/
+146,Johnny Rockets,1,SD,Free burger with purchase,skipped: no birthday reward on its own pages,Rocket E-Club gives a sign-up burger; no birthday reward,https://www.johnnyrockets.com/join-the-rocket-e-club/
+147,Jollibee,1,TT,Free pie,added in this PR,"Free Birthday Pie with a qualifying item, within 30 days of the email (Jollibee Rewards); US and Canada",https://www.jollibeefoods.com/rewards-terms
+148,Kate Somerville,1,HS,100 points,added in this PR,Happy Birthday: 100 points (Kate's Ultimate Rewards); online,https://www.katesomerville.com/pages/rewards
+149,Kwik Trip,1,HS,Birthday offer,skipped: no birthday reward on its own pages,Kwik Rewards FAQ names no birthday offer (terms PDF not read),https://www.kwiktrip.com/faqs
+150,Kylie Cosmetics,1,HS,Birthday gift,held: needs owner decision,"""Birthday Gift"" listed for Silver tier and up; gift not named; whether the entry tier gets it is unclear",https://kyliecosmetics.com/pages/kylie-rewards
 151,L'Occitane,1,FB,Birthday gift,not checked yet,,
 152,La Madeleine,1,FB,Free pastry or cake,not checked yet,,
 153,Lands' End,1,FB,Birthday offer,not checked yet,,
