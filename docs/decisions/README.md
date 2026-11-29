@@ -25,3 +25,4 @@ The Template's own decisions are in `docs/template/decisions/`.
 | 0026 | Email links ask "Is this you?" before signing in | accepted | 2026-11-26 |
 | 0027 | Phone reward cards show the logo and name only; food is green, beauty pink | accepted | 2026-11-28 |
 | 0028 | The "Add to group" dialog: picked rewards, day chips, and groups as cards | accepted | 2026-11-28 |
+| 0029 | A reward whose length isn't stated is stored as birthday-day only | accepted | 2026-11-28 |
