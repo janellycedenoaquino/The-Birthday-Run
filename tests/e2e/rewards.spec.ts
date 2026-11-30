@@ -52,8 +52,8 @@ test("My Rewards: the list, filters, pages, and the other views (FR-12–FR-16, 
     select id, name from public.retailers
     where retired_at is null and timing_type = 'from_birthday' and days_after = 1
     order by id limit 1`;
-  const month = await db<{ id: string }[]>`
-    select id from public.retailers
+  const month = await db<{ id: string; name: string }[]>`
+    select id, name from public.retailers
     where retired_at is null and timing_type = 'birth_month' order by id limit 21`;
   await db.end();
   expect(oneDay).toHaveLength(1);
@@ -78,6 +78,14 @@ test("My Rewards: the list, filters, pages, and the other views (FR-12–FR-16, 
   // The big card says how many end soon: the 1-day reward ends today, and in a month's last 3 days
   // the 21 birth-month ones end too (today + 3 days falls in the next month).
   const monthEndsSoon = todayIn(ZONE, 3).month !== todayIn(ZONE).month;
+  // On a month's last day the 21 birth-month rewards also end today, so all 22 tie on days left
+  // and sort by name (my-rewards.ts), and "Ends within 1 day" keeps all 22.
+  const lastDayOfMonth = todayIn(ZONE, 1).month !== todayIn(ZONE).month;
+  const firstName = lastDayOfMonth
+    ? [oneDay[0]!.name, ...month.map((m) => m.name)].sort((a, b) =>
+        a.localeCompare(b),
+      )[0]!
+    : oneDay[0]!.name;
   await expect(
     page.getByText(
       monthEndsSoon ? "22 end in the next 3 days" : "1 ends in the next 3 days",
@@ -103,7 +111,7 @@ test("My Rewards: the list, filters, pages, and the other views (FR-12–FR-16, 
     .getByRole("listitem")
     .filter({ has: page.getByRole("heading", { level: 3 }) });
   await expect(cards).toHaveCount(20);
-  await expect(cards.first()).toContainText(oneDay[0]!.name);
+  await expect(cards.first()).toContainText(firstName);
   await expect(cards.first()).toContainText("Last day");
   await expect(cards.first()).toContainText("Ends soon");
   await expect(cards.first()).toContainText("some brands end it at midnight");
@@ -118,8 +126,10 @@ test("My Rewards: the list, filters, pages, and the other views (FR-12–FR-16, 
     .getByRole("navigation", { name: "Ends within" })
     .getByRole("link", { name: "1 day" })
     .click();
-  await expect(page.getByText("Showing 1 of 22")).toBeVisible();
-  await expect(cards).toHaveCount(1);
+  await expect(
+    page.getByText(lastDayOfMonth ? "Showing 22 of 22" : "Showing 1 of 22"),
+  ).toBeVisible();
+  await expect(cards).toHaveCount(lastDayOfMonth ? 20 : 1);
 
   // Mark one picked up (FR-17): it leaves the list, and "Undo" brings it back (FR-18).
   await page.goto("/rewards");
