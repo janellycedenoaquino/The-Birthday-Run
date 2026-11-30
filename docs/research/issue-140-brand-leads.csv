@@ -149,72 +149,72 @@ rank,name,lead_count,lead_sites,reward_as_leads_say,status,on_own_page,source_ur
 148,Kate Somerville,1,HS,100 points,added in this PR,Happy Birthday: 100 points (Kate's Ultimate Rewards); online,https://www.katesomerville.com/pages/rewards
 149,Kwik Trip,1,HS,Birthday offer,skipped: no birthday reward on its own pages,Kwik Rewards FAQ names no birthday offer (terms PDF not read),https://www.kwiktrip.com/faqs
 150,Kylie Cosmetics,1,HS,Birthday gift,held: needs owner decision,"""Birthday Gift"" listed for Silver tier and up; gift not named; whether the entry tier gets it is unclear",https://kyliecosmetics.com/pages/kylie-rewards
-151,L'Occitane,1,FB,Birthday gift,not checked yet,,
-152,La Madeleine,1,FB,Free pastry or cake,not checked yet,,
-153,Lands' End,1,FB,Birthday offer,not checked yet,,
-154,Lazy Dog Restaurant,1,SD,Free starter or dessert,not checked yet,,
-155,Ledo Pizza,1,HS,Birthday surprise,not checked yet,,
-156,Levi's,1,HS,100 points,not checked yet,,
-157,Logan's Roadhouse,1,HS,Free dessert,not checked yet,,
-158,Lou Malnati's,1,SD,Birthday surprise,not checked yet,,
-159,Margaritaville,1,FB,Free key lime pie,not checked yet,,
-160,maurices,1,HS,$5 bonus,not checked yet,,
-161,Medieval Times,1,FB,Birthday offer,not checked yet,,
-162,MINISO,1,SD,Free blind box / 20% off,not checked yet,,
-163,Mission BBQ,1,HS,Free food,not checked yet,,
-164,National Coney Island,1,SD,Free dessert,not checked yet,,
-165,Nike,1,HS,Birthday reward,not checked yet,,
-166,Not Your Average Joe's,1,HS,Birthday gift,not checked yet,,
-167,Office Depot OfficeMax,1,FB,Birthday offer,not checked yet,,
-168,Olga's Kitchen,1,FB,Birthday treat,not checked yet,,
-169,Orange Julius,1,FB,Birthday offer,not checked yet,,
-170,Original Pancake House,1,FB,Birthday reward,not checked yet,,
-171,Original Roadhouse Grill,1,FB,$10 coupon,not checked yet,,
-172,Papa Murphy's,1,HS,Free pizza up to $16,not checked yet,,
-173,Paula's Choice,1,HS,Birthday gift,not checked yet,,
-174,Pet Supplies Plus,1,FB,Pet birthday gift,not checked yet,,
-175,philosophy,1,HS,Up to $20 off,not checked yet,,
-176,Pick Up Stix,1,HS,Birthday coupon,not checked yet,,
-177,Pita Pit,1,SD,Free pita,not checked yet,,
-178,Pizza Ranch,1,HS,$5 bonus,not checked yet,,
-179,Portillo's,1,TT,Free slice of cake,not checked yet,,
-180,Pretzelmaker,1,HS,Birthday offers,not checked yet,,
-181,QuickChek,1,HS,Birthday offer,not checked yet,,
-182,RaceTrac,1,HS,Free treat,not checked yet,,
-183,Rack Room Shoes,1,MS,$10 certificate,not checked yet,,
-184,Raley's,1,SD,Free cupcake and cake mix,not checked yet,,
-185,Reebok,1,HS,Birthday gift,not checked yet,,
-186,REI,1,MP,20% off one item,not checked yet,,
-187,Rock Bottom,1,HS,Free dessert,not checked yet,,
-188,Romano's Macaroni Grill,1,FB,Birthday reward,not checked yet,,
-189,Round Table Pizza,1,SD,15% off,not checked yet,,
-190,Ruth's Chris Steak House,1,FB,Free dessert,not checked yet,,
-191,Sbarro,1,SD,Birthday surprise,not checked yet,,
-192,Schlotzsky's,1,MS,Small sandwich with purchase,not checked yet,,
-193,Shari's,1,SD,Free slice of pie,not checked yet,,
-194,Sheetz,1,SD,Birthday reward,not checked yet,,
-195,Slim Chickens,1,MS,Free jar dessert with meal,not checked yet,,
-196,Soma,1,HS,$10 reward,not checked yet,,
-197,Sonny's BBQ,1,HS,Birthday surprise,not checked yet,,
-198,Stride Rite,1,HS,"1,000 points",not checked yet,,
-199,Sunglass Hut,1,HS,Birthday offers,not checked yet,,
-200,Taco Cabana,1,HS,Birthday gift,not checked yet,,
-201,Taco Del Mar,1,SD,Birthday offer,not checked yet,,
-202,Ted's Montana Grill,1,HS,Free dessert,not checked yet,,
-203,Texas de Brazil,1,HS,Birthday gift,not checked yet,,
-204,The Halal Guys,1,SD,Free platter,not checked yet,,
-205,ThriftBooks,1,HS,Points or free book,not checked yet,,
-206,Tijuana Flats,1,FB,Free dessert,not checked yet,,
-207,Tommy Hilfiger,1,HS,Birthday bonus,not checked yet,,
-208,TOMS,1,HS,15% off,not checked yet,,
-209,Total Wine,1,SD,5-cent bottle up to $15,not checked yet,,
-210,Tucanos Brazilian Grill,1,HS,Free meal,not checked yet,,
-211,Tupelo Honey,1,HS,$20 off,not checked yet,,
-212,Vans,1,HS,Birthday gift,not checked yet,,
-213,Veggie Grill,1,SD,Free entree,not checked yet,,
-214,Vitality Bowls,1,SD,Free acai bowl,not checked yet,,
-215,Wendy's,1,HS,Birthday offer,not checked yet,,
-216,Wetzel's Pretzels,1,SD,Free pretzel,not checked yet,,
-217,Wings To Go,1,FB,5 free wings,not checked yet,,
-218,Zippy's,1,SD,Free bakery item,not checked yet,,
-219,zPizza,1,HS,Birthday surprise,not checked yet,,
+151,L'Occitane,1,FB,Birthday gift,not confirmed yet: own page unreadable,loccitane.com/en-us redirects in a loop,
+152,La Madeleine,1,FB,Free pastry or cake,not confirmed yet: own page unreadable,lamadeleine.com returns an empty page,
+153,Lands' End,1,FB,Birthday offer,skipped: no birthday reward on its own pages,Homepage names no birthday offer (rewards and FAQ pages empty),https://www.landsend.com/
+154,Lazy Dog Restaurant,1,SD,Free starter or dessert,held: needs owner decision,"Campfire Community lists a ""Birthday Reward"" but names no item (free starter is the sign-up reward)",https://www.lazydogrestaurants.com/pages/ld-campfire-community
+155,Ledo Pizza,1,HS,Birthday surprise,not confirmed yet: own page unreadable,Rewards live on a third-party host (myguestaccount.com); homepage names no birthday reward,
+156,Levi's,1,HS,100 points,not confirmed yet: own page unreadable,levi.com returns 403,
+157,Logan's Roadhouse,1,HS,Free dessert,confirmed; logo site blocks reads (try Chrome),"Free dessert with a $25 minimum purchase, valid 7 days starting 7 days before the birthday; needs one visit in the prior 12 months (Logan's Rewards, free); 18+",https://logansroadhouse.com/terms/
+158,Lou Malnati's,1,SD,Birthday surprise,added in this PR,"Small pizza in the birthday month, expires 30 days after it is added; needs a qualifying purchase in the last 11 months and email opt-in (Lou's Rewards, free); 18+, US",https://www.loumalnatis.com/rewards-terms-conditions/
+159,Margaritaville,1,FB,Free key lime pie,not confirmed yet: own page unreadable,margaritavillerestaurants.com has a broken TLS certificate,
+160,maurices,1,HS,$5 bonus,added in this PR,"$5 birthday bonus by email or mail (mRewards, free; $10 for cardholders); minimum purchase required",https://www.maurices.com/pages/rewards
+161,Medieval Times,1,FB,Birthday offer,held: needs owner decision,"Only ""birthday surprises"" (Queen's Court email club); no item named",https://www.medievaltimes.com/
+162,MINISO,1,SD,Free blind box / 20% off,not confirmed yet: own page unreadable,minisousa.com does not resolve (DNS),
+163,Mission BBQ,1,HS,Free food,skipped: no birthday reward on its own pages,No rewards program or birthday offer on its site,https://mission-bbq.com/
+164,National Coney Island,1,SD,Free dessert,not confirmed yet: own page unreadable,nationalconeyisland.com returns 403,
+165,Nike,1,HS,Birthday reward,added in this PR,"10% off on the birthday, active about 60 days; $100 minimum purchase, applies to the first $500; join before the birthday (Nike Member); US",https://www.nike.com/help/a/birthday-terms-promo
+166,Not Your Average Joe's,1,HS,Birthday gift,not confirmed yet: own page unreadable,notyouraveragejoes.com returns 403,
+167,Office Depot OfficeMax,1,FB,Birthday offer,not confirmed yet: own page unreadable,officedepot.com times out,
+168,Olga's Kitchen,1,FB,Birthday treat,held: needs owner decision,"""A sweet treat on your special day"" (Olga's Rewards, free); treat not named; 13+",https://www.olgas.com/rewards/
+169,Orange Julius,1,FB,Birthday offer,not confirmed yet: own page unreadable,dairyqueen.com and orangejulius.com return 403,
+170,Original Pancake House,1,FB,Birthday reward,skipped: no birthday reward on its own pages,No rewards program or birthday page on its site,https://www.originalpancakehouse.com/
+171,Original Roadhouse Grill,1,FB,$10 coupon,skipped: no birthday reward on its own pages,Fast Lane Rewards names no birthday reward,https://originalroadhousegrill.com/rewards
+172,Papa Murphy's,1,HS,Free pizza up to $16,added in this PR,"Free Cinnamon Wheel in the birthday month (MySLICE Rewards, free); not the lead's free pizza; 18+, US",https://www.papamurphys.com/faqs/
+173,Paula's Choice,1,HS,Birthday gift,not confirmed yet: own page unreadable,paulaschoice.com returns an empty page,
+174,Pet Supplies Plus,1,FB,Pet birthday gift,not confirmed yet: own page unreadable,petsuppliesplus.com returns 403,
+175,philosophy,1,HS,Up to $20 off,added in this PR,"Birthday gift $10 off (fan, free tier), $15 loyalist, $20 elite (philosophers' rewards); timing not stated; 18+, US",https://philosophy.com/pages/rewards-program
+176,Pick Up Stix,1,HS,Birthday coupon,held: needs owner decision,"FAQ says only ""a special gift"" for the birthday (Pick Up Stix Rewards, free); gift not named",https://www.pickupstix.com/faq
+177,Pita Pit,1,SD,Free pita,added in this PR,"Free pita on your birthday; register in the app before the birthday (Pita Pit Rewards, free)",https://www.pitapitusa.com/rewards
+178,Pizza Ranch,1,HS,$5 bonus,confirmed; logo site blocks reads (try Chrome),"$5 birthday bonus added the Monday before the birthday, expires after 30 days (Ranch Rewards, free)",https://pizzaranch.com/ranch-rewards/ranch-rewards-faqs
+179,Portillo's,1,TT,Free slice of cake,added in this PR,"One slice of chocolate cake in the birthday month with a $5+ order (Portillo's Perks, free); 16+, US",https://www.portillos.com/perks-terms/
+180,Pretzelmaker,1,HS,Birthday offers,held: needs owner decision,"""An extra sweet reward"" for the birthday (Pretzelmaker Rewards); reward not named",https://www.pretzelmaker.com/rewards/
+181,QuickChek,1,HS,Birthday offer,held: needs owner decision,"""Get a Birthday Reward"" heading only (QC Rewards, free); reward not named; NJ/NY",https://quickchek.com/qcrewards/about-qc-rewards/
+182,RaceTrac,1,HS,Free treat,not confirmed yet: own page unreadable,racetrac.com returns an empty page,
+183,Rack Room Shoes,1,MS,$10 certificate,added in this PR,"$10 Reward on the first of the birth month, valid 30 days (Rack Room Shoes Rewards, free); 18+, US",https://www.rackroomshoes.com/rewards-terms
+184,Raley's,1,SD,Free cupcake and cake mix,not confirmed yet: own page unreadable,raleys.com returns an empty page,
+185,Reebok,1,HS,Birthday gift,not confirmed yet: own page unreadable,reebok.com returns a truncated page; rewards paths 404,
+186,REI,1,MP,20% off one item,not confirmed yet: own page unreadable,rei.com returns 403,
+187,Rock Bottom,1,HS,Free dessert,not confirmed yet: own page unreadable,rockbottom.com returns 403,
+188,Romano's Macaroni Grill,1,FB,Birthday reward,not confirmed yet: own page unreadable,"Rewards live on a third-party host (Spendgo), which returns an empty page",
+189,Round Table Pizza,1,SD,15% off,added in this PR,"15% off your order on your birthday, valid 14 days (Royal Rewards, free); 13+; participating stores",https://www.roundtablepizza.com/terms-and-conditions/
+190,Ruth's Chris Steak House,1,FB,Free dessert,skipped: no birthday reward on its own pages,FAQ names no birthday reward (e-club page empty),https://www.ruthschris.com/faqs
+191,Sbarro,1,SD,Birthday surprise,skipped: no birthday reward on its own pages,No rewards program or birthday reward on its site,https://sbarro.com/faq/
+192,Schlotzsky's,1,MS,Small sandwich with purchase,skipped: no birthday reward on its own pages,Offers and FAQ pages name no birthday reward,https://www.schlotzskys.com/offers
+193,Shari's,1,SD,Free slice of pie,not confirmed yet: own page unreadable,sharis.com returns 403,
+194,Sheetz,1,SD,Birthday reward,skipped: no birthday reward on its own pages,My Sheetz Rewardz page names no birthday reward (page only partly read),https://sheetz.com/loyalty-program
+195,Slim Chickens,1,MS,Free jar dessert with meal,added in this PR,"Free jar dessert with purchase of an adult meal on your birthday, expires 14 days after it arrives (Slims Rewards); 13+, US; not at campus or food truck locations",https://slimchickens.com/rewards/
+196,Soma,1,HS,$10 reward,added in this PR,"$10 birthday reward (Member, free), $20 VIP, $15/$30 cardmembers; birth month; needs a purchase in the last 12 months (Soma Intimates Rewards); 18+, US",https://www.soma.com/store/page/program-terms-and-conditions
+197,Sonny's BBQ,1,HS,Birthday surprise,added in this PR,"Free appetizer or dessert (Sweet Status, $0-$199 spend); free entree at $1000+ (Sonny's Rewards); timing not stated",https://sonnysbbq.com/rewards
+198,Stride Rite,1,HS,"1,000 points",added in this PR,"Birthday gift 1,000 points (Crawler, free tier); 1,500 Walker, 2,000 Runner (Little Loyals); points redeem in $5 steps; timing not stated",https://www.striderite.com/pages/rewardsprogram
+199,Sunglass Hut,1,HS,Birthday offers,not confirmed yet: own page unreadable,sunglasshut.com returns 403,
+200,Taco Cabana,1,HS,Birthday gift,skipped: no birthday reward on its own pages,MY TC! names no birthday reward (Texas only),https://www.tacocabana.com/my-tc/
+201,Taco Del Mar,1,SD,Birthday offer,skipped: no birthday reward on its own pages,"Rippin' Rewards and its birthday offer ended January 31, 2026",https://tacodelmar.com/rippinrewards/
+202,Ted's Montana Grill,1,HS,Free dessert,confirmed; waiting for a dark logo,Complimentary birthday dessert (Ted's Insider email club); timing and terms not stated,https://www.tedsmontanagrill.com/
+203,Texas de Brazil,1,HS,Birthday gift,held: needs owner decision,"VIP Club mentions ""birthday and anniversary offers""; offer not named",https://tdb.vip/?source=website
+204,The Halal Guys,1,SD,Free platter,added in this PR,"Free birthday platter every year; app for at least 90 days and one $10+ purchase each year (The Halal Guys Rewards, free)",https://thehalalguys.com/rewards/
+205,ThriftBooks,1,HS,Points or free book,held: needs owner decision,"""Free Birthday Points"" on the free tier (amount not stated); free birthday book only on paid-spend tiers ($150+/year) (ReadingRewards)",https://www.thriftbooks.com/readingrewards
+206,Tijuana Flats,1,FB,Free dessert,skipped: no birthday reward on its own pages,Flathead Rewards and terms name no birthday reward,https://www.tijuanaflats.com/promotions/flathead-rewards
+207,Tommy Hilfiger,1,HS,Birthday bonus,not confirmed yet: own page unreadable,usa.tommy.com returns 403,
+208,TOMS,1,HS,15% off,skipped: no birthday reward on its own pages,TOMS Rewards page names no birthday reward,https://www.toms.com/pages/loyalty
+209,Total Wine,1,SD,5-cent bottle up to $15,not confirmed yet: own page unreadable,totalwine.com returns 403,
+210,Tucanos Brazilian Grill,1,HS,Free meal,not confirmed yet: own page unreadable,tucanos.com returns 403,
+211,Tupelo Honey,1,HS,$20 off,confirmed; waiting for a dark logo,"BOGO entree, issued one week before the birthday, valid 30 days (Honeycomb Club, free); not the lead's $20 off",https://tupelohoneycafe.com/rewards/
+212,Vans,1,HS,Birthday gift,not confirmed yet: own page unreadable,vans.com returns 403,
+213,Veggie Grill,1,SD,Free entree,not confirmed yet: own page unreadable,veggiegrill.com redirects to nextlevelvg.com (not read),
+214,Vitality Bowls,1,SD,Free acai bowl,confirmed; waiting for a dark logo,Free acai bowl on your birthday; sign up with one check-in or purchase at least a week before (Vitality Bowls app),https://vitalitybowls.com/loyalty-program/
+215,Wendy's,1,HS,Birthday offer,skipped: no birthday reward on its own pages,Wendy's Rewards page and FAQ name no birthday reward,https://www.wendys.com/rewards
+216,Wetzel's Pretzels,1,SD,Free pretzel,held: needs owner decision,"""A special offer for your birthday"", loaded 7 days before, expires 7 days after (Wetzel's Rewards, free); offer not named; 18+",https://www.wetzels.com/rewards
+217,Wings To Go,1,FB,5 free wings,added in this PR,"5 free boneless wings, use within 2 weeks of the birthday (Burnie's Email Club); participating locations",https://www.wingstogo.com/hot-sauce-club
+218,Zippy's,1,SD,Free bakery item,added in this PR,"Free single bakery item, coupon valid 14 days, within 7 days of the birthday; needs one qualifying purchase (Zipster Rewards, free); 13+, US",https://www.zippys.com/zipster-rewards-terms-and-conditions
+219,zPizza,1,HS,Birthday surprise,not confirmed yet: own page unreadable,zpizza.com returns 403,
